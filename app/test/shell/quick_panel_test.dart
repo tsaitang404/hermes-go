@@ -129,6 +129,16 @@ void main() {
   });
   tearDown(thawClocks);
 
+  testWidgets('Hermes Gateway shortcut opens with MaterialLocalizations in the home shell', (tester) async {
+    await _pump(tester);
+    await _swipeOpen(tester);
+    await tester.tap(_row(DrawerDestination.hermesGateway));
+    await pumpFrames(tester, 8);
+
+    expect(find.text('Hermes Gateway'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   group('the swipe', () {
     testWidgets('left opens it, following the finger; the same finger pushes it back', (tester) async {
       await _pump(tester);

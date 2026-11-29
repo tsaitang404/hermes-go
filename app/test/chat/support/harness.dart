@@ -24,6 +24,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' as material_ui show GlobalMaterialLocalizations;
 
 import '../../support/test_fonts.dart';
 
@@ -56,7 +57,10 @@ Widget testApp(Widget home, {Brightness brightness = Brightness.light, List<Over
       themeMode: brightness == Brightness.dark ? ThemeMode.dark : ThemeMode.light,
       locale: const Locale('zh', 'CN'),
       supportedLocales: const [Locale('zh', 'CN'), Locale('en')],
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      localizationsDelegates: [
+        ...GlobalMaterialLocalizations.delegates,
+        ...material_ui.GlobalMaterialLocalizations.delegates,
+      ],
       // As the app's root does (lib/app.dart).
       builder: (context, child) => MirroredSideInsets(child: child!),
       home: home,

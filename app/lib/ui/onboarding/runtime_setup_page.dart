@@ -14,6 +14,7 @@ import '../common/progress_halo.dart';
 import '../engine/diagnostics_export_card.dart';
 import '../engine/engine_status.dart';
 import '../engine/log_view.dart';
+import '../hermes/hermes_gateway_page.dart';
 import '../shell/adaptive/adaptive_layout.dart' show WindowClass;
 import '../theme/app_icons.dart';
 import '../theme/theme.dart';
@@ -342,6 +343,16 @@ class _RuntimeSetupPageState extends ConsumerState<RuntimeSetupPage> {
               onPressed: onRemote,
               style: TextButton.styleFrom(foregroundColor: scheme.onSurfaceVariant),
               child: Text(l10n.localEnvUseRemote),
+            ),
+          ),
+        if (view == _SetupView.failed)
+          Center(
+            child: TextButton.icon(
+              onPressed: () =>
+                  Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const HermesGatewayPage())),
+              style: TextButton.styleFrom(foregroundColor: scheme.onSurfaceVariant),
+              icon: const Icon(AppIcons.terminal, size: 16),
+              label: const Text('Hermes Gateway'),
             ),
           ),
       ],
