@@ -3105,6 +3105,7 @@
   "localEnvFactStorage": "About {storage} MB of storage",
   "localEnvFactMemory": "About {memory} MB of memory while running",
   "localEnvUseRemote": "Use a remote host instead",
+  "localEnvGatewayDirect": "Connect to Hermes Gateway",
   "localEnvNotInstalled": "Not installed on this phone",
   "localEnvUninstall": "Uninstall runtime",
   "localEnvUninstallHint": "Free up storage",

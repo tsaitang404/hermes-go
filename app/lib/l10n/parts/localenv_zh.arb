@@ -51,6 +51,7 @@
     }
   },
   "localEnvUseRemote": "改用远程主机",
+  "localEnvGatewayDirect": "网关直连",
   "localEnvNotInstalled": "本机未安装运行环境",
   "localEnvUninstall": "卸载运行环境",
   "localEnvUninstallHint": "释放存储空间",
