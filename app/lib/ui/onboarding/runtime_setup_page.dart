@@ -352,7 +352,7 @@ class _RuntimeSetupPageState extends ConsumerState<RuntimeSetupPage> {
                   Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const HermesGatewayPage())),
               style: TextButton.styleFrom(foregroundColor: scheme.onSurfaceVariant),
               icon: const Icon(AppIcons.terminal, size: 16),
-              label: const Text('Hermes Gateway'),
+              label: Text(l10n.localEnvGatewayDirect),
             ),
           ),
       ],

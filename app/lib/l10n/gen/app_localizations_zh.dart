@@ -10090,6 +10090,9 @@ class L10nZh extends L10n {
   String get localEnvUseRemote => '改用远程主机';
 
   @override
+  String get localEnvGatewayDirect => '网关直连';
+
+  @override
   String get localEnvNotInstalled => '本机未安装运行环境';
 
   @override

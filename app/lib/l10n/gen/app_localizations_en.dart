@@ -10648,6 +10648,9 @@ class L10nEn extends L10n {
   String get localEnvUseRemote => 'Use a remote host instead';
 
   @override
+  String get localEnvGatewayDirect => 'Connect to Hermes Gateway';
+
+  @override
   String get localEnvNotInstalled => 'Not installed on this phone';
 
   @override

@@ -338,7 +338,7 @@ void main() {
     final fixture = _Fixture(status);
     await fixture.pump(tester, rootGate: true);
 
-    final entry = find.text('Hermes Gateway');
+    final entry = find.text('网关直连');
     expect(entry, findsOneWidget);
     await tester.ensureVisible(entry);
     await tester.tap(entry);

@@ -18722,6 +18722,12 @@ abstract class L10n {
   /// **'改用远程主机'**
   String get localEnvUseRemote;
 
+  /// No description provided for @localEnvGatewayDirect.
+  ///
+  /// In zh, this message translates to:
+  /// **'网关直连'**
+  String get localEnvGatewayDirect;
+
   /// No description provided for @localEnvNotInstalled.
   ///
   /// In zh, this message translates to:
