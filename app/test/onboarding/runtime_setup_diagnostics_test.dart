@@ -17,6 +17,7 @@ import 'package:dsh_app/state/settings_state.dart';
 import 'package:dsh_app/ui/common/app_sheet.dart';
 import 'package:dsh_app/ui/common/side_insets.dart';
 import 'package:dsh_app/ui/engine/diagnostics_export_card.dart';
+import 'package:dsh_app/ui/hermes/hermes_gateway_page.dart';
 import 'package:dsh_app/ui/onboarding/runtime_setup_page.dart';
 import 'package:dsh_app/ui/shell/root_gate.dart';
 import 'package:dsh_app/ui/theme/theme.dart';
@@ -25,6 +26,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' as material_ui show GlobalMaterialLocalizations;
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -241,7 +243,10 @@ class _Fixture {
           theme: withTestFonts(buildLightTheme()),
           locale: const Locale('zh', 'CN'),
           supportedLocales: const [Locale('zh', 'CN'), Locale('en')],
-          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          localizationsDelegates: [
+            ...GlobalMaterialLocalizations.delegates,
+            ...material_ui.GlobalMaterialLocalizations.delegates,
+          ],
           builder: (context, child) => MediaQuery(
             data: MediaQuery.of(context).copyWith(disableAnimations: true),
             child: MirroredSideInsets(child: child!),
@@ -327,6 +332,25 @@ void _expectBundle(
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
+
+  testWidgets('a first-install failure can open Hermes Gateway without selecting a remote host', (tester) async {
+    const status = RuntimeStatus(phase: RuntimePhase.error, bundledVersion: _newRuntime, error: _installError);
+    final fixture = _Fixture(status);
+    await fixture.pump(tester, rootGate: true);
+
+    final entry = find.text('Hermes Gateway');
+    expect(entry, findsOneWidget);
+    await tester.ensureVisible(entry);
+    await tester.tap(entry);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(HermesGatewayPage), findsOneWidget);
+    expect(fixture.runtime.mutations, isEmpty);
+    expect(fixture.activeConnectionReads, 0);
+    expect(fixture.localConnectionReads, 0);
+    expect(fixture.linkBuilds, 0);
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('RootGate first-install failure saves real diagnostics without starting or connecting', (tester) async {
     const status = RuntimeStatus(phase: RuntimePhase.error, bundledVersion: _newRuntime, error: _installError);

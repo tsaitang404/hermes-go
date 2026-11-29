@@ -4,6 +4,7 @@ import 'dart:io' show Platform;
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart' as material_ui show GlobalMaterialLocalizations;
 
 import 'companion/companion_initiative_owner.dart' show companionInitiativeProvider;
 import 'l10n/l10n.dart';
@@ -195,7 +196,11 @@ class _DshAppState extends ConsumerState<DshApp> with WidgetsBindingObserver {
       // the theme's text locale (_themesFor).
       locale: locale,
       supportedLocales: AppLocale.supported,
-      localizationsDelegates: const [L10n.delegate, ...GlobalMaterialLocalizations.delegates],
+      localizationsDelegates: const [
+        L10n.delegate,
+        ...GlobalMaterialLocalizations.delegates,
+        ...material_ui.GlobalMaterialLocalizations.delegates,
+      ],
       // A phone on its side: the cutout's inset on both sides (side_insets). Over everything,
       // the launch screen of a cold start (启动画面).
       builder: (context, child) {

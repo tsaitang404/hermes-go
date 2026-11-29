@@ -101,6 +101,20 @@ class HermesGatewayRequest {
   final bool replayed;
 }
 
+class HermesGatewayRpcException extends StateError {
+  HermesGatewayRpcException({required this.code, required String message}) : super(message);
+
+  final int? code;
+}
+
+Map<String, Object?> hermesGatewaySessionListParams({required bool legacy}) =>
+    legacy ? const {'limit': 40} : const {'scope': 'stored', 'limit': 40, 'include_hidden': false, 'picker': true};
+
+Map<String, Object?> hermesGatewaySessionResumeParams(String sessionId, {required bool legacy}) => {
+  'session_id': sessionId,
+  if (!legacy) 'display_projection': true,
+};
+
 /// JSON-RPC client for the official Hermes TUI Gateway WebSocket.
 ///
 /// It deliberately owns only transport/protocol concerns; session UI state remains separate from
@@ -210,8 +224,9 @@ class HermesGatewayClient {
         final error = frame['error'];
         if (error is Map) {
           pending.completeError(
-            StateError(
-              error['message'] is String
+            HermesGatewayRpcException(
+              code: error['code'] is int ? error['code'] as int : null,
+              message: error['message'] is String
                   ? error['message'] as String
                   : 'Hermes Gateway RPC failed (${error['code'] ?? 'unknown'}).',
             ),
@@ -275,8 +290,14 @@ class HermesGatewayClient {
   }
 }
 
+abstract interface class HermesGatewayLink {
+  HermesGatewayClient get client;
+
+  Future<void> close({String? sessionId, String? subscriptionId});
+}
+
 /// Owns the verified SSH transport, loopback forward, and Hermes Gateway socket.
-class HermesGatewaySshLink {
+class HermesGatewaySshLink implements HermesGatewayLink {
   HermesGatewaySshLink._({
     required this.transport,
     required this.forwarder,
@@ -286,6 +307,7 @@ class HermesGatewaySshLink {
 
   final SshTransport transport;
   final LocalForwarder forwarder;
+  @override
   final HermesGatewayClient client;
   final HermesGatewayAttach attach;
   bool _closed = false;
@@ -347,6 +369,7 @@ class HermesGatewaySshLink {
     }
   }
 
+  @override
   Future<void> close({String? sessionId, String? subscriptionId}) async {
     if (_closed) return;
     _closed = true;
@@ -382,7 +405,7 @@ String _safeAttachError(String text) {
   return withoutQuery.length > 1200 ? '${withoutQuery.substring(0, 1200)}…' : withoutQuery;
 }
 
-/// Creates a UUID-shaped request identity for canonical `session.create` / `prompt.submit`.
+/// Creates a UUID-shaped request identity for canonical `prompt.submit`.
 String hermesGatewayIdempotencyKey() {
   final random = Random.secure();
   final bytes = List<int>.generate(16, (_) => random.nextInt(256));
@@ -392,16 +415,15 @@ String hermesGatewayIdempotencyKey() {
   return '${hex.substring(0, 8)}-${hex.substring(8, 12)}-${hex.substring(12, 16)}-${hex.substring(16, 20)}-${hex.substring(20)}';
 }
 
-/// Builds the canonical `session.create` payload with its retry-stable request identity.
-Map<String, Object?> hermesGatewaySessionCreateParams() => {
+/// Uses the minimal `session.create` payload for Gateways that reject optional idempotency keys.
+Map<String, Object?> hermesGatewaySessionCreateParams() => const {
   'source': 'tui',
-  'idempotency_key': hermesGatewayIdempotencyKey(),
 };
 
 /// Builds the canonical `prompt.submit` payload with a deduplication identity.
-Map<String, Object?> hermesGatewayPromptSubmitParams(String sessionId, String text) => {
+Map<String, Object?> hermesGatewayPromptSubmitParams(String sessionId, String text, {bool legacy = false}) => {
   'session_id': sessionId,
-  'submission_id': hermesGatewayIdempotencyKey(),
+  if (!legacy) 'submission_id': hermesGatewayIdempotencyKey(),
   'text': text,
 };
 

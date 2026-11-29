@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:dsh_app/ui/theme/app_icons.dart';
 
 import '../../remote/hermes/hermes_gateway_client.dart';
+import '../../remote/hermes/hermes_gateway_direct.dart';
 import '../../remote/ssh/ssh_host_config.dart';
 import '../../state/connection_state.dart' show sshTransportFactoryProvider;
 import '../../state/hosts_state.dart' show hostsProvider, HostsState;
@@ -22,8 +23,13 @@ class HermesGatewayPage extends ConsumerStatefulWidget {
 class _HermesGatewayPageState extends ConsumerState<HermesGatewayPage> {
   final _prompt = TextEditingController();
   final _scroll = ScrollController();
+  final _gatewayUrl = TextEditingController();
+  final _gatewayUsername = TextEditingController();
+  final _gatewaySecret = TextEditingController();
+  bool _direct = true;
+  bool _useToken = false;
   String? _selectedHostId;
-  HermesGatewaySshLink? _link;
+  HermesGatewayLink? _link;
   StreamSubscription<HermesGatewayEvent>? _eventSubscription;
   StreamSubscription<HermesGatewayRequest>? _requestSubscription;
   StreamSubscription<Object>? _connectionSubscription;
@@ -39,6 +45,8 @@ class _HermesGatewayPageState extends ConsumerState<HermesGatewayPage> {
   bool _connecting = false;
   bool _handlingRequest = false;
   bool _streaming = false;
+  bool _sessionCreateAllowed = false;
+  bool _legacySessionList = false;
   String? _activeRequestId;
   final Set<String> _cancelledRequestIds = {};
   VoidCallback? _dismissActiveDialog;
@@ -56,6 +64,9 @@ class _HermesGatewayPageState extends ConsumerState<HermesGatewayPage> {
     }
     _prompt.dispose();
     _scroll.dispose();
+    _gatewayUrl.dispose();
+    _gatewayUsername.dispose();
+    _gatewaySecret.dispose();
     super.dispose();
   }
 
@@ -89,20 +100,106 @@ class _HermesGatewayPageState extends ConsumerState<HermesGatewayPage> {
             ),
         ],
       ),
-      body: Column(
-        children: [
-          _connectionBar(hosts, host, tr),
-          if (_error != null) _Banner(text: _error!, color: Theme.of(context).colorScheme.errorContainer),
-          if (_notice != null) _Banner(text: _notice!, color: Theme.of(context).colorScheme.secondaryContainer),
-          if (!connected)
-            Expanded(child: _emptyState(hosts, tr))
-          else ...[
-            _sessionPicker(tr),
-            Expanded(child: _transcript(tr)),
-            _composer(tr),
+      body: connected
+          ? Column(
+              children: [
+                if (_error != null) _Banner(text: _error!, color: Theme.of(context).colorScheme.errorContainer),
+                if (_notice != null) _Banner(text: _notice!, color: Theme.of(context).colorScheme.secondaryContainer),
+                _sessionPicker(tr),
+                Expanded(child: _transcript(tr)),
+                _composer(tr),
+              ],
+            )
+          : _connectionPage(hosts, host, tr),
+    );
+  }
+
+  Widget _connectionPage(HostsState hosts, SshHostConfig? host, String Function(String, String) tr) {
+    final enabled = !_connecting;
+    InputDecoration field(String label) => InputDecoration(labelText: label, border: const OutlineInputBorder());
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        DropdownButtonFormField<bool>(
+          initialValue: _direct,
+          decoration: const InputDecoration(border: OutlineInputBorder()),
+          items: [
+            DropdownMenuItem(value: true, child: Text(tr('网关直连', 'Direct gateway'))),
+            DropdownMenuItem(value: false, child: Text(tr('SSH 隧道', 'SSH tunnel'))),
           ],
+          onChanged: enabled
+              ? (direct) => setState(() {
+                  _direct = direct!;
+                  _error = null;
+                })
+              : null,
+        ),
+        const SizedBox(height: 12),
+        if (_error != null) _Banner(text: _error!, color: Theme.of(context).colorScheme.errorContainer),
+        if (_direct) ...[
+          TextField(
+            controller: _gatewayUrl,
+            enabled: enabled,
+            keyboardType: TextInputType.url,
+            autocorrect: false,
+            textInputAction: TextInputAction.next,
+            decoration: field(tr('网关 URL', 'Gateway URL')),
+          ),
+          const SizedBox(height: 12),
+          DropdownButtonFormField<bool>(
+            initialValue: _useToken,
+            decoration: const InputDecoration(border: OutlineInputBorder()),
+            items: [
+              DropdownMenuItem(value: false, child: Text(tr('用户名和密码', 'Username and password'))),
+              DropdownMenuItem(value: true, child: Text(tr('部署会话令牌', 'Deployment session token'))),
+            ],
+            onChanged: enabled
+                ? (token) => setState(() {
+                    _useToken = token!;
+                    _gatewaySecret.clear();
+                    _error = null;
+                  })
+                : null,
+          ),
+          if (!_useToken) ...[
+            const SizedBox(height: 12),
+            TextField(
+              controller: _gatewayUsername,
+              enabled: enabled,
+              autocorrect: false,
+              textInputAction: TextInputAction.next,
+              decoration: field(tr('网关用户名', 'Gateway username')),
+            ),
+          ],
+          const SizedBox(height: 12),
+          TextField(
+            controller: _gatewaySecret,
+            enabled: enabled,
+            obscureText: true,
+            autocorrect: false,
+            enableSuggestions: false,
+            textInputAction: TextInputAction.go,
+            decoration: field(_useToken ? tr('部署会话令牌', 'Deployment session token') : tr('网关密码', 'Gateway password')),
+            onSubmitted: enabled ? (_) => _connectDirect() : null,
+          ),
+          const SizedBox(height: 12),
+          Text(
+            tr('密码和令牌仅用于本次连接，不会保存。', 'Passwords and tokens are used only for this connection and are not saved.'),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          const SizedBox(height: 12),
+          FilledButton.icon(
+            onPressed: enabled ? _connectDirect : null,
+            icon: enabled
+                ? const Icon(AppIcons.link)
+                : const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)),
+            label: Text(enabled ? tr('连接', 'Connect') : tr('连接中', 'Connecting')),
+          ),
+        ] else ...[
+          _connectionBar(hosts, host, tr),
+          SizedBox(height: 220, child: _emptyState(hosts, tr)),
         ],
-      ),
+      ],
     );
   }
 
@@ -211,7 +308,7 @@ class _HermesGatewayPageState extends ConsumerState<HermesGatewayPage> {
           const SizedBox(width: 8),
           IconButton.filledTonal(
             tooltip: tr('新建会话', 'New session'),
-            onPressed: _busy ? null : _createSession,
+            onPressed: _busy || !_sessionCreateAllowed ? null : _createSession,
             icon: const Icon(AppIcons.add),
           ),
         ],
@@ -284,19 +381,39 @@ class _HermesGatewayPageState extends ConsumerState<HermesGatewayPage> {
     return state.ssh.isEmpty ? null : state.ssh.first;
   }
 
-  Future<void> _connect(SshHostConfig host) async {
+  Future<void> _connectDirect() async {
+    if (_connecting || _link != null) return;
+    final address = _gatewayUrl.text;
+    final secret = _gatewaySecret.text;
+    final signIn = _useToken ? HermesGatewaySessionToken(secret) : HermesGatewayPassword(_gatewayUsername.text, secret);
+    _gatewaySecret.clear();
+    FocusScope.of(context).unfocus();
+    await _openLink(
+      () => HermesGatewayDirectLink.connect(address: address, signIn: signIn),
+      (link) => (link as HermesGatewayDirectLink).base.origin,
+    );
+  }
+
+  Future<void> _connect(SshHostConfig host) => _openLink(() async {
+    final secrets = await ref.read(hostsProvider.notifier).loadSecrets(host.id);
+    return HermesGatewaySshLink.connect(
+      config: host,
+      secrets: secrets,
+      transportFactory: ref.read(sshTransportFactoryProvider),
+    );
+  }, (link) => 'SSH · ${host.name} · ${(link as HermesGatewaySshLink).attach.profileId}');
+
+  Future<void> _openLink(Future<HermesGatewayLink> Function() open, String Function(HermesGatewayLink) label) async {
+    if (_connecting || _link != null) return;
+    final localeZh = Localizations.localeOf(context).languageCode == 'zh';
+    String tr(String zh, String en) => localeZh ? zh : en;
     setState(() {
       _connecting = true;
       _error = null;
       _notice = null;
     });
     try {
-      final secrets = await ref.read(hostsProvider.notifier).loadSecrets(host.id);
-      final link = await HermesGatewaySshLink.connect(
-        config: host,
-        secrets: secrets,
-        transportFactory: ref.read(sshTransportFactoryProvider),
-      );
+      final link = await open();
       if (!mounted) {
         await link.close();
         return;
@@ -305,16 +422,33 @@ class _HermesGatewayPageState extends ConsumerState<HermesGatewayPage> {
       _eventSubscription = link.client.events.listen(_onEvent, onError: _setError);
       _requestSubscription = link.client.serverRequests.listen(_onServerRequest);
       _connectionSubscription = link.client.connectionErrors.listen(_onConnectionFailure);
+      var sessionCreateAllowed = false;
+      var legacySessionList = false;
+      try {
+        final runtime = await link.client.request('runtime.describe');
+        final sessionCreate = runtime is Map ? runtime['session_create'] : null;
+        final sources = sessionCreate is Map ? sessionCreate['sources'] : null;
+        sessionCreateAllowed = sources is List && sources.contains('tui');
+      } on HermesGatewayRpcException catch (error) {
+        // The pre-canonical TUI Gateway contract supports session.list(limit), not scope/picker.
+        legacySessionList = error.code == -32601;
+        // That same versioned contract supports session.create(source).
+        sessionCreateAllowed = legacySessionList;
+      } catch (_) {
+        // Keep creation disabled when runtime capabilities cannot be established.
+      }
+      if (!mounted || _link != link) return;
       setState(() {
         _connecting = false;
-        _notice = 'SSH · ${host.name} · ${link.attach.profileId}';
+        _sessionCreateAllowed = sessionCreateAllowed;
+        _legacySessionList = legacySessionList;
+        _notice = sessionCreateAllowed
+            ? label(link)
+            : tr(
+                '已连接；无法验证新建会话权限，因此已禁用新建会话。',
+                'Connected; session creation is disabled because its capability could not be verified.',
+              );
       });
-      final runtime = await link.client.request('runtime.describe');
-      final sessionCreate = runtime is Map ? runtime['session_create'] : null;
-      final sources = sessionCreate is Map ? sessionCreate['sources'] : null;
-      if (sources is! List || !sources.contains('tui')) {
-        throw StateError('Hermes Gateway does not advertise session source "tui".');
-      }
       await _refreshSessions();
       final selectedSession = _selectedSessionId;
       if (selectedSession != null && _sessions.any((session) => session.id == selectedSession)) {
@@ -333,7 +467,45 @@ class _HermesGatewayPageState extends ConsumerState<HermesGatewayPage> {
       if (link != null) await link.close();
       setState(() {
         _connecting = false;
-        _error = error.toString();
+        _sessionCreateAllowed = false;
+        _error = switch (error) {
+          HermesGatewayDirectException(:final reason) => switch (reason) {
+            HermesGatewayDirectFailure.invalidUrl => tr('请输入有效的网关 URL。', 'Enter a valid gateway URL.'),
+            HermesGatewayDirectFailure.httpsRequired => tr(
+              '远程 Gateway 必须使用 HTTPS/WSS。',
+              'Remote gateways require HTTPS/WSS.',
+            ),
+            HermesGatewayDirectFailure.credentialsRequired => tr(
+              '请填写账号和密码，或部署会话令牌。',
+              'Enter a username and password or a deployment session token.',
+            ),
+            HermesGatewayDirectFailure.passwordUnavailable => tr(
+              '此 Gateway 未启用用户名/密码登录。',
+              'This gateway does not support username/password sign-in.',
+            ),
+            HermesGatewayDirectFailure.rejected => tr(
+              'Gateway 拒绝了认证，请检查登录信息。',
+              'The gateway rejected authentication. Check your credentials.',
+            ),
+            HermesGatewayDirectFailure.rateLimited => tr(
+              '登录尝试过多，请稍后再试。',
+              'Too many sign-in attempts. Try again later.',
+            ),
+            HermesGatewayDirectFailure.endpointUnavailable => tr(
+              '找不到 Gateway 认证接口，请检查 URL。',
+              'The gateway authentication endpoint was not found. Check the URL.',
+            ),
+            HermesGatewayDirectFailure.invalidResponse => tr(
+              'Gateway 返回了无效的认证响应。',
+              'The gateway returned an invalid authentication response.',
+            ),
+            HermesGatewayDirectFailure.connectionFailed => tr(
+              '无法连接 Gateway，请检查网络和证书。',
+              'Could not connect to the gateway. Check the network and certificate.',
+            ),
+          },
+          _ => error.toString(),
+        };
       });
     }
   }
@@ -354,6 +526,8 @@ class _HermesGatewayPageState extends ConsumerState<HermesGatewayPage> {
     if (link != null) await link.close(sessionId: sessionId, subscriptionId: subscriptionId);
     if (!mounted) return;
     setState(() {
+      _sessionCreateAllowed = false;
+      _legacySessionList = false;
       _activeSessionId = null;
       _activeSubscriptionId = null;
       _selectedSessionId = null;
@@ -370,12 +544,7 @@ class _HermesGatewayPageState extends ConsumerState<HermesGatewayPage> {
     final client = _link?.client;
     if (client == null) return;
     try {
-      final raw = await client.request('session.list', const {
-        'scope': 'stored',
-        'limit': 40,
-        'include_hidden': false,
-        'picker': true,
-      });
+      final raw = await client.request('session.list', hermesGatewaySessionListParams(legacy: _legacySessionList));
       final list = _sessionItems(raw);
       if (!mounted) return;
       setState(() {
@@ -390,7 +559,7 @@ class _HermesGatewayPageState extends ConsumerState<HermesGatewayPage> {
 
   Future<void> _createSession() async {
     final client = _link?.client;
-    if (client == null) return;
+    if (client == null || !_sessionCreateAllowed) return;
     final previousSessionId = _activeSessionId;
     final previousSubscriptionId = _activeSubscriptionId;
     setState(() {
@@ -424,7 +593,10 @@ class _HermesGatewayPageState extends ConsumerState<HermesGatewayPage> {
       _error = null;
     });
     try {
-      final result = await client.request('session.resume', {'session_id': id, 'display_projection': true});
+      final result = await client.request(
+        'session.resume',
+        hermesGatewaySessionResumeParams(id, legacy: _legacySessionList),
+      );
       final activeId = _stringField(result, const ['session_id']) ?? id;
       await _attachSnapshot(activeId, result, selectedId: _stringField(result, const ['stored_session_id']) ?? id);
       await _detachPreviousSession(client, previousSessionId, previousSubscriptionId, activeId);
@@ -511,7 +683,10 @@ class _HermesGatewayPageState extends ConsumerState<HermesGatewayPage> {
     });
     _scrollToBottom();
     try {
-      await client.request('prompt.submit', hermesGatewayPromptSubmitParams(sessionId, text));
+      await client.request(
+        'prompt.submit',
+        hermesGatewayPromptSubmitParams(sessionId, text, legacy: _legacySessionList),
+      );
     } catch (error) {
       _setError(error);
       if (mounted) setState(() => _streaming = false);
@@ -719,6 +894,7 @@ class _HermesGatewayPageState extends ConsumerState<HermesGatewayPage> {
     if (link != null) await link.close();
     if (!mounted) return;
     setState(() {
+      _sessionCreateAllowed = false;
       _activeSessionId = null;
       _activeSubscriptionId = null;
       _streaming = false;
@@ -834,8 +1010,9 @@ class _ClarifyDialogState extends State<_ClarifyDialog> {
   Object? _answerFor(Map<String, Object?> question) {
     final id = question['qid'] as String;
     final choices = question['choices'] is List ? question['choices'] as List : const [];
-    if (choices.isEmpty)
+    if (choices.isEmpty) {
       return _textControllers[id]?.text.trim().isNotEmpty == true ? _textControllers[id]!.text.trim() : null;
+    }
     if (question['multi_select'] == true) {
       final selected = (_answers[id] as List<String>?) ?? const <String>[];
       return selected.isEmpty ? null : selected;

@@ -46,14 +46,9 @@ void main() {
     });
   });
 
-  test('session create and prompt submit use canonical retry and deduplication fields', () {
+  test('session create uses only supported fields while prompt submit keeps its deduplication field', () {
     final create = hermesGatewaySessionCreateParams();
-    expect(create['source'], 'tui');
-    expect(
-      create['idempotency_key'],
-      matches(RegExp(r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')),
-    );
-    expect(create.keys.toSet(), {'source', 'idempotency_key'});
+    expect(create, {'source': 'tui'});
     final prompt = hermesGatewayPromptSubmitParams('session-1', 'hello');
     expect(prompt['session_id'], 'session-1');
     expect(prompt['text'], 'hello');
