@@ -48,6 +48,11 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Install Android emulator host dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y libpulse0
+
       - name: Install Android emulator SDK package
         run: |
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "emulator"
