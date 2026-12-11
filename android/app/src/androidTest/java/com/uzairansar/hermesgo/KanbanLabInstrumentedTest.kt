@@ -20,6 +20,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.test.core.app.ApplicationProvider
+import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.uzairansar.hermesgo.ui.kanban.KanbanLabRoute
 import com.uzairansar.hermesgo.ui.kanban.KanbanAvailability
@@ -707,6 +708,7 @@ class KanbanLabInstrumentedTest {
         composeRule.onNodeWithTag("kanban_board_name").performTextInput("Team Board")
         composeRule.onNodeWithTag("kanban_board_description").performTextInput("Shared work")
         composeRule.onNodeWithTag("kanban_save_board").performClick()
+        Espresso.closeSoftKeyboard()
         composeRule.onNodeWithTag("kanban_managed_boards_list")
             .performScrollToNode(hasTestTag("kanban_managed_board_team"))
         composeRule.onNodeWithTag("kanban_managed_board_team").assertIsDisplayed()
