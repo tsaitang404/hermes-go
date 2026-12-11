@@ -48,6 +48,11 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Install Android emulator SDK package
+        run: |
+          sdkmanager --install "emulator"
+          "$ANDROID_HOME/emulator/emulator" -version
+
       - name: Gradle cache
         uses: gradle/actions/setup-gradle@v5
 
