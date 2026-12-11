@@ -211,6 +211,7 @@ private fun OnboardingRouteContent(
                     else -> OnboardingConnectPage(
                         state = state,
                         onServerUrlChange = viewModel::updateServerUrl,
+                        onUsernameChange = viewModel::updateUsername,
                         onPasswordChange = viewModel::updatePassword,
                         onCustomHeadersChange = viewModel::updateCustomHeadersText,
                     )
@@ -756,6 +757,7 @@ private fun TailscaleStep(
 private fun OnboardingConnectPage(
     state: OnboardingUiState,
     onServerUrlChange: (String) -> Unit,
+    onUsernameChange: (String) -> Unit,
     onPasswordChange: (String) -> Unit,
     onCustomHeadersChange: (String) -> Unit,
 ) {
@@ -795,6 +797,17 @@ private fun OnboardingConnectPage(
                 enabled = !state.isBusy,
             )
             if (state.isPasswordRequired) {
+                OnboardingTextField(
+                    label = localizedString("Username"),
+                    icon = R.drawable.ic_lucide_user_round_cog,
+                    value = state.username,
+                    onValueChange = onUsernameChange,
+                    placeholder = "Server username",
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = androidx.compose.ui.text.input.KeyboardType.Text,
+                    ),
+                    enabled = !state.isBusy,
+                )
                 OnboardingTextField(
                     label = localizedString("Password"),
                     icon = R.drawable.ic_hermesgo_lock,

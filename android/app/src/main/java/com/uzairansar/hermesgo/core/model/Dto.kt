@@ -39,6 +39,35 @@ data class AuthStatusResponse(
 )
 
 @Serializable
+data class DashboardStatusResponse(
+    @SerialName("auth_required") val authRequired: Boolean? = null,
+)
+
+@Serializable
+data class DashboardAuthProvidersResponse(
+    val providers: List<DashboardAuthProvider>? = null,
+)
+
+@Serializable
+data class DashboardAuthProvider(
+    val name: String? = null,
+    @SerialName("supports_password") val supportsPassword: Boolean? = null,
+)
+
+@Serializable
+data class DashboardAuthMeResponse(
+    @SerialName("user_id") val userId: String? = null,
+    @SerialName("expires_at") val expiresAt: Long? = null,
+)
+
+@Serializable
+data class PasswordLoginRequest(
+    val provider: String,
+    val username: String,
+    val password: String,
+)
+
+@Serializable
 data class LoginResponse(
     val ok: Boolean? = null,
     val error: String? = null,

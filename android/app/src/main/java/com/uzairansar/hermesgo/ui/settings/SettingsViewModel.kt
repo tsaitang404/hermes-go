@@ -127,6 +127,7 @@ data class SettingsUiState(
     val isAddingServer: Boolean = false,
     val addServerDialogVisible: Boolean = false,
     val addServerUrl: String = "",
+    val addServerUsername: String = "",
     val addServerPassword: String = "",
     val addServerHeadersText: String = "",
     val addServerDisplayName: String = "",
@@ -988,6 +989,7 @@ class SettingsViewModel(
             it.copy(
                 addServerDialogVisible = true,
                 addServerUrl = "",
+                addServerUsername = "",
                 addServerPassword = "",
                 addServerHeadersText = "",
                 addServerDisplayName = "",
@@ -1007,6 +1009,7 @@ class SettingsViewModel(
             it.copy(
                 addServerDialogVisible = false,
                 addServerUrl = "",
+                addServerUsername = "",
                 addServerPassword = "",
                 addServerHeadersText = "",
                 addServerDisplayName = "",
@@ -1020,6 +1023,10 @@ class SettingsViewModel(
 
     fun updateAddServerUrl(value: String) {
         _state.update { it.copy(addServerUrl = SavedStatePolicy.boundedInput(value), addServerError = null) }
+    }
+
+    fun updateAddServerUsername(value: String) {
+        _state.update { it.copy(addServerUsername = value, addServerError = null) }
     }
 
     fun updateAddServerPassword(value: String) {
@@ -1057,6 +1064,7 @@ class SettingsViewModel(
                 authRepository.addServer(
                     serverUrlString = snapshot.addServerUrl,
                     password = snapshot.addServerPassword,
+                    username = snapshot.addServerUsername,
                     customHeaders = headers,
                     displayName = snapshot.addServerDisplayName,
                     initials = snapshot.addServerInitials,
@@ -1083,6 +1091,7 @@ class SettingsViewModel(
                                     isAddingServer = false,
                                     addServerDialogVisible = false,
                                     addServerUrl = "",
+                                    addServerUsername = "",
                                     addServerPassword = "",
                                     addServerHeadersText = "",
                                     addServerDisplayName = "",

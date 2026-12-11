@@ -62,8 +62,18 @@ class HermesApiClient(
 
     suspend fun health(): HealthResponse = get(Endpoint.Health)
     suspend fun authStatus(): AuthStatusResponse = get(Endpoint.AuthStatus)
+    suspend fun dashboardStatus(): DashboardStatusResponse = get(Endpoint.DashboardStatus)
+    suspend fun dashboardAuthProviders(): DashboardAuthProvidersResponse = get(Endpoint.DashboardAuthProviders)
+    suspend fun dashboardAuthMe(): DashboardAuthMeResponse = get(Endpoint.DashboardAuthMe)
+    suspend fun dashboardPasswordLogin(provider: String, username: String, password: String): LoginResponse =
+        post(Endpoint.DashboardPasswordLogin, PasswordLoginRequest(provider, username, password))
     suspend fun login(password: String): LoginResponse = post(Endpoint.Login, LoginRequest(password))
-    suspend fun logout(): LoginResponse = post(Endpoint.Logout, EmptyBody())
+    suspend fun logout(): LoginResponse = try {
+        post(Endpoint.DashboardLogout, EmptyBody())
+    } catch (error: ApiError.Http) {
+        if (error.statusCode != 404) throw error
+        post(Endpoint.Logout, EmptyBody())
+    }
     suspend fun sessions(includeArchived: Boolean = false, archivedLimit: Int? = null): SessionsResponse =
         get(Endpoint.Sessions(includeArchived, archivedLimit))
     suspend fun searchSessions(query: String, content: Boolean, depth: Int): SessionSearchResponse =

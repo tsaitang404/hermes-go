@@ -29,6 +29,13 @@ sealed interface AuthState {
     data class LoggedIn(val server: okhttp3.HttpUrl, val account: ServerAccount) : AuthState
 }
 
+data class AuthConnectionStatus(
+    val authEnabled: Boolean? = null,
+    val loggedIn: Boolean? = null,
+    val passwordAuthEnabled: Boolean? = null,
+    val dashboardPasswordProvider: String? = null,
+)
+
 class AuthRepository(
     private val registry: ServerRegistry,
     private val clientFactory: (okhttp3.HttpUrl) -> HermesApiClient,
@@ -49,7 +56,7 @@ class AuthRepository(
     suspend fun testConnection(
         serverUrlString: String,
         customHeaders: List<CustomHeader> = emptyList(),
-    ): com.uzairansar.hermesgo.core.model.AuthStatusResponse {
+    ): AuthConnectionStatus {
         val url = normalizeServerUrl(serverUrlString)
         val client = probeClientFactory(url, customHeaders)
         return testConnection(client)
@@ -57,13 +64,45 @@ class AuthRepository(
 
     private suspend fun testConnection(
         client: HermesApiClient,
-    ): com.uzairansar.hermesgo.core.model.AuthStatusResponse {
-        val health = client.health()
-        if (health.status != "ok") throw ApiError.Http(200, "Unexpected health status.")
-        return client.authStatus()
+    ): AuthConnectionStatus {
+        try {
+            val health = client.health()
+            if (health.status != "ok") throw ApiError.Http(200, "Unexpected health status.")
+            val status = client.authStatus()
+            return AuthConnectionStatus(
+                authEnabled = status.authEnabled,
+                loggedIn = status.loggedIn,
+                passwordAuthEnabled = status.passwordAuthEnabled,
+            )
+        } catch (error: ApiError.Http) {
+            if (error.statusCode != 404) throw error
+        }
+
+        val dashboardStatus = client.dashboardStatus()
+        val authRequired = dashboardStatus.authRequired
+            ?: throw IllegalStateException("Could not determine whether this server requires sign-in.")
+        if (!authRequired) return AuthConnectionStatus(authEnabled = false, passwordAuthEnabled = true)
+
+        val passwordProviders = client.dashboardAuthProviders().providers.orEmpty()
+            .filter { it.supportsPassword == true }
+        val providerName = passwordProviders.singleOrNull()?.name?.takeIf { it.isNotBlank() }
+        if (passwordProviders.size > 1) {
+            throw IllegalStateException("This server has multiple username/password providers; Hermes Go needs a single provider.")
+        }
+        return AuthConnectionStatus(
+            authEnabled = true,
+            loggedIn = false,
+            passwordAuthEnabled = providerName != null,
+            dashboardPasswordProvider = providerName,
+        )
     }
 
-    suspend fun configure(serverUrlString: String, password: String, customHeaders: List<CustomHeader> = emptyList()) {
+    suspend fun configure(
+        serverUrlString: String,
+        password: String,
+        customHeaders: List<CustomHeader> = emptyList(),
+        username: String = "",
+    ) {
         val url = normalizeServerUrl(serverUrlString)
         val generation = advanceAuthGeneration(url)
         withAuthMutation(url) {
@@ -73,10 +112,17 @@ class AuthRepository(
                 val status = testConnection(client)
                 if (status.authEnabled == true) {
                     if (status.passwordAuthEnabled == false) {
-                        throw IllegalStateException("This server signs in with passkeys, which Hermes Go doesn't support yet.")
+                        throw IllegalStateException("This server doesn't offer username/password login.")
                     }
                     if (password.isBlank()) throw IllegalArgumentException("Enter the server password.")
-                    val login = client.login(password)
+                    if (status.dashboardPasswordProvider != null && username.isBlank()) {
+                        throw IllegalArgumentException("Enter your username.")
+                    }
+                    val login = if (status.dashboardPasswordProvider != null) {
+                        client.dashboardPasswordLogin(status.dashboardPasswordProvider, username, password)
+                    } else {
+                        client.login(password)
+                    }
                     if (login.ok != true) throw ApiError.Unauthorized
                 }
                 ensureCurrentAuthGeneration(url, generation)
@@ -101,6 +147,7 @@ class AuthRepository(
         displayName: String? = null,
         initials: String? = null,
         headerLogoColorHex: String? = null,
+        username: String = "",
     ): AddServerResult {
         val url = normalizeServerUrl(serverUrlString)
         val generation = advanceAuthGeneration(url)
@@ -115,10 +162,17 @@ class AuthRepository(
                 val status = testConnection(client)
                 if (status.authEnabled == true) {
                     if (status.passwordAuthEnabled == false) {
-                        throw IllegalStateException("This server signs in with passkeys, which Hermes Go doesn't support yet.")
+                        throw IllegalStateException("This server doesn't offer username/password login.")
                     }
                     if (password.isBlank()) return@withAuthMutation AddServerResult.NeedsPassword
-                    val login = client.login(password)
+                    if (status.dashboardPasswordProvider != null && username.isBlank()) {
+                        throw IllegalArgumentException("Enter your username.")
+                    }
+                    val login = if (status.dashboardPasswordProvider != null) {
+                        client.dashboardPasswordLogin(status.dashboardPasswordProvider, username, password)
+                    } else {
+                        client.login(password)
+                    }
                     if (login.ok != true) throw ApiError.Unauthorized
                 }
                 ensureCurrentAuthGeneration(url, generation)
@@ -236,8 +290,23 @@ class AuthRepository(
     suspend fun validateRestoredSession(): Boolean {
         val restored = _state.value as? AuthState.LoggedIn ?: return false
         val generation = currentAuthGeneration(restored.server)
+        val client = clientFactory(restored.server)
         val status = try {
-            clientFactory(restored.server).authStatus()
+            client.authStatus()
+        } catch (error: ApiError.Http) {
+            if (error.statusCode != 404) return true
+            return try {
+                client.dashboardAuthMe()
+                true
+            } catch (_: ApiError.Unauthorized) {
+                invalidateRestoredSession(restored.server, generation)
+                false
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Throwable) {
+                // Preserve offline access when the Dashboard identity endpoint cannot be reached.
+                true
+            }
         } catch (_: ApiError.Unauthorized) {
             invalidateRestoredSession(restored.server, generation)
             return false

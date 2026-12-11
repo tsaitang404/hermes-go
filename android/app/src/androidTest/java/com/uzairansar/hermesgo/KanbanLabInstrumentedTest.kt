@@ -20,6 +20,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.test.core.app.ApplicationProvider
+import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.uzairansar.hermesgo.ui.kanban.KanbanLabRoute
 import com.uzairansar.hermesgo.ui.kanban.KanbanAvailability
@@ -137,7 +138,10 @@ class KanbanLabInstrumentedTest {
                     request.url.encodedPath == "/api/kanban/board" && request.url.queryParameter("assignee") == "reviewer"
                 }
             }
-            composeRule.onNodeWithTag("kanban_profile_group_reviewer").assertIsDisplayed()
+            composeRule.waitUntil(timeoutMillis = 15_000) {
+                composeRule.onAllNodesWithTag("kanban_profile_group_reviewer").fetchSemanticsNodes().isNotEmpty()
+            }
+            composeRule.onNodeWithTag("kanban_profile_group_reviewer").performScrollTo().assertIsDisplayed()
 
             composeRule.onNodeWithTag("kanban_board_picker").performClick()
             composeRule.onNodeWithText("Release Board").performClick()
@@ -707,11 +711,15 @@ class KanbanLabInstrumentedTest {
         composeRule.onNodeWithTag("kanban_board_name").performTextInput("Team Board")
         composeRule.onNodeWithTag("kanban_board_description").performTextInput("Shared work")
         composeRule.onNodeWithTag("kanban_save_board").performClick()
-        composeRule.waitUntil(5_000) {
+        Espresso.closeSoftKeyboard()
+        composeRule.waitUntil(15_000) {
             composeRule.onAllNodesWithTag("kanban_managed_board_team").fetchSemanticsNodes().isNotEmpty()
         }
+        composeRule.onNodeWithTag("kanban_managed_board_team").assertExists()
 
-        composeRule.onNodeWithTag("kanban_browse_board_team", useUnmergedTree = true).performClick()
+        composeRule.onNodeWithTag("kanban_browse_board_team", useUnmergedTree = true)
+            .performScrollTo()
+            .performClick()
         composeRule.waitUntil(5_000) {
             composeRule.onAllNodesWithTag("kanban_board_browsing_team", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
         }

@@ -1490,6 +1490,7 @@ private fun SettingsDialogs(
         AddServerDialog(
             state = state,
             onUrlChange = viewModel::updateAddServerUrl,
+            onUsernameChange = viewModel::updateAddServerUsername,
             onPasswordChange = viewModel::updateAddServerPassword,
             onHeadersChange = viewModel::updateAddServerHeadersText,
             onDisplayNameChange = viewModel::updateAddServerDisplayName,
@@ -2106,6 +2107,7 @@ private fun HeaderEditorDialog(
 private fun AddServerDialog(
     state: SettingsUiState,
     onUrlChange: (String) -> Unit,
+    onUsernameChange: (String) -> Unit,
     onPasswordChange: (String) -> Unit,
     onHeadersChange: (String) -> Unit,
     onDisplayNameChange: (String) -> Unit,
@@ -2138,6 +2140,15 @@ private fun AddServerDialog(
                     enabled = !state.isAddingServer,
                 )
                 if (state.addServerNeedsPassword) {
+                    OutlinedTextField(
+                        value = state.addServerUsername,
+                        onValueChange = onUsernameChange,
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true,
+                        label = { Text(localizedString("Username")) },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Text),
+                        enabled = !state.isAddingServer,
+                    )
                     OutlinedTextField(
                         value = state.addServerPassword,
                         onValueChange = onPasswordChange,

@@ -112,8 +112,13 @@ class HermesGoUiFlowTest {
 
         composeRule.onNodeWithText("Already have a server?").performClick()
         composeRule.onNodeWithContentDescription("Server URL").performTextInput(mockServer.url("/").toString())
-        composeRule.onNodeWithText("Advanced").performClick()
-        composeRule.onNodeWithContentDescription("Custom Headers").performTextInput("CF-Access-Client-Id: id")
+        composeRule.onNodeWithContentDescription("Advanced").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithContentDescription("Custom Headers").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithContentDescription("Custom Headers")
+            .performScrollTo()
+            .performTextInput("CF-Access-Client-Id: id")
         composeRule.onNodeWithContentDescription("Test Connection").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             hasText("Connection ok. Password not required.")

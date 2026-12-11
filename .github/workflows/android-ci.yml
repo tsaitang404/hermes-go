@@ -48,6 +48,16 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Install Android emulator host dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y libpulse0
+
+      - name: Install Android emulator SDK package
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "emulator"
+          "$ANDROID_HOME/emulator/emulator" -version
+
       - name: Gradle cache
         uses: gradle/actions/setup-gradle@v5
 
@@ -71,7 +81,7 @@ jobs:
 
       - name: Run API 27 managed-device tests
         working-directory: android
-        run: ./gradlew pixel2api27DebugAndroidTest
+        run: ./gradlew pixel2api27DebugAndroidTest --stacktrace
 
       - name: Run API 35 managed-device tests
         working-directory: android
@@ -80,3 +90,11 @@ jobs:
       - name: Run API 36 managed-device tests
         working-directory: android
         run: ./gradlew pixel2api36DebugAndroidTest
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: hermes-go-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14

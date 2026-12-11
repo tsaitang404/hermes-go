@@ -94,6 +94,43 @@ class AuthRepositoryTest {
     }
 
     @Test
+    fun dashboardPasswordLoginUsesUsernamePasswordEndpointAndPersistsSessionCookie() = runBlocking {
+        val server = MockWebServer()
+        try {
+            server.start()
+            server.enqueue(MockResponse.Builder().code(404).body("{}\n").build())
+            server.enqueue(json("""{"auth_required":true,"auth_flows":["cookie"]}"""))
+            server.enqueue(json("""{"providers":[{"name":"local","supports_password":true}]}"""))
+            server.enqueue(
+                json("""{"ok":true,"next":"/"}""").newBuilder()
+                    .addHeader("Set-Cookie", "hermes_session=valid; Path=/; HttpOnly")
+                    .build(),
+            )
+            val secretStore = InMemorySecretStore()
+            val registry = ServerRegistry(secretStore)
+            val cookieJar = PersistentCookieJar(secretStore)
+            val repository = authRepository(registry, secretStore, cookieJar)
+
+            repository.configure(server.url("/").toString(), username = "alice", password = "secret")
+
+            val requests = List(4) { server.takeRequest() }
+            assertEquals("/health", requests[0].url.encodedPath)
+            assertEquals("/api/status", requests[1].url.encodedPath)
+            assertEquals("/api/auth/providers", requests[2].url.encodedPath)
+            assertEquals("/auth/password-login", requests[3].url.encodedPath)
+            val loginBody = requests[3].body?.utf8().orEmpty()
+            assertTrue(loginBody.contains("\"provider\":\"local\""))
+            assertTrue(loginBody.contains("\"username\":\"alice\""))
+            assertTrue(loginBody.contains("\"password\":\"secret\""))
+            assertEquals("valid", cookieJar.loadForRequest(server.url("/"))
+                .single { it.name == "hermes_session" }.value)
+            assertTrue(repository.state.value is AuthState.LoggedIn)
+        } finally {
+            server.close()
+        }
+    }
+
+    @Test
     fun addServerNeedsPasswordDoesNotRegisterUntilPasswordSucceeds() = runBlocking {
         val server = MockWebServer()
         try {
@@ -230,6 +267,26 @@ class AuthRepositoryTest {
             assertTrue(second.await())
             assertTrue(repository.restoredSessionValidationComplete)
             assertEquals(1, server.requestCount)
+        } finally {
+            server.close()
+        }
+    }
+
+    @Test
+    fun dashboardRestoredSessionUsesCurrentUserEndpoint() = runBlocking {
+        val server = MockWebServer()
+        try {
+            server.start()
+            server.enqueue(MockResponse.Builder().code(404).body("{}\n").build())
+            server.enqueue(json("""{"user_id":"alice","expires_at":0}"""))
+            val secretStore = InMemorySecretStore()
+            val registry = ServerRegistry(secretStore)
+            registry.activate(server.url("/"))
+            val repository = authRepository(registry, secretStore)
+
+            assertTrue(repository.validateRestoredSession())
+            assertEquals("/api/auth/status", server.takeRequest().url.encodedPath)
+            assertEquals("/api/auth/me", server.takeRequest().url.encodedPath)
         } finally {
             server.close()
         }
