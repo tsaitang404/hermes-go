@@ -1740,7 +1740,7 @@ private fun KanbanBoardManagementSheet(
                     )
                 }
                 LazyColumn(
-                    modifier = Modifier.fillMaxWidth().heightIn(max = 520.dp),
+                    modifier = Modifier.fillMaxWidth().heightIn(max = 520.dp).testTag("kanban_managed_boards_list"),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     items(state.boards, key = { it.slug.orEmpty() }) { board ->

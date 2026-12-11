@@ -707,9 +707,9 @@ class KanbanLabInstrumentedTest {
         composeRule.onNodeWithTag("kanban_board_name").performTextInput("Team Board")
         composeRule.onNodeWithTag("kanban_board_description").performTextInput("Shared work")
         composeRule.onNodeWithTag("kanban_save_board").performClick()
-        composeRule.waitUntil(5_000) {
-            composeRule.onAllNodesWithTag("kanban_managed_board_team").fetchSemanticsNodes().isNotEmpty()
-        }
+        composeRule.onNodeWithTag("kanban_managed_boards_list")
+            .performScrollToNode(hasTestTag("kanban_managed_board_team"))
+        composeRule.onNodeWithTag("kanban_managed_board_team").assertIsDisplayed()
 
         composeRule.onNodeWithTag("kanban_browse_board_team", useUnmergedTree = true).performClick()
         composeRule.waitUntil(5_000) {
