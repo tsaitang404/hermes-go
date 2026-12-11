@@ -9,6 +9,11 @@ sealed class Endpoint(
 ) {
     data object Health : Endpoint("/health")
     data object AuthStatus : Endpoint("/api/auth/status")
+    data object DashboardStatus : Endpoint("/api/status")
+    data object DashboardAuthProviders : Endpoint("/api/auth/providers")
+    data object DashboardAuthMe : Endpoint("/api/auth/me")
+    data object DashboardPasswordLogin : Endpoint("/auth/password-login")
+    data object DashboardLogout : Endpoint("/auth/logout")
     data object Login : Endpoint("/api/auth/login")
     data object Logout : Endpoint("/api/auth/logout")
     data class Sessions(val includeArchived: Boolean = false, val archivedLimit: Int? = null) : Endpoint(

@@ -16,6 +16,7 @@ import kotlinx.coroutines.launch
 
 data class OnboardingUiState(
     val serverUrl: String = "",
+    val username: String = "",
     val password: String = "",
     val customHeadersText: String = "",
     val isBusy: Boolean = false,
@@ -43,6 +44,10 @@ class OnboardingViewModel(
         )
     }
 
+    fun updateUsername(value: String) = _state.update {
+        it.copy(username = value, message = null, messageIsError = false)
+    }
+
     fun updatePassword(value: String) = _state.update {
         it.copy(password = value, message = null, messageIsError = false)
     }
@@ -58,18 +63,18 @@ class OnboardingViewModel(
             _state.update { it.copy(isBusy = true, message = null, messageIsError = false) }
             runSuspendCatching { authRepository.testConnection(snapshot.serverUrl, headers) }
                 .onSuccess { status ->
-                    val passkeyOnly = status.authEnabled == true && status.passwordAuthEnabled == false
+                    val usernamePasswordRequired = status.authEnabled == true && status.dashboardPasswordProvider != null
+                    val passwordUnsupported = status.authEnabled == true && status.passwordAuthEnabled == false
                     _state.update {
                         it.copy(
                             isBusy = false,
-                            message = if (passkeyOnly) {
-                                "This server signs in with passkeys, which Hermes Go doesn't support yet."
-                            } else if (status.authEnabled == true) {
-                                "Connection ok. Password required."
-                            } else {
-                                "Connection ok. Password not required."
+                            message = when {
+                                passwordUnsupported -> "This server doesn't offer username/password login."
+                                usernamePasswordRequired -> "Connection ok. Username and password required."
+                                status.authEnabled == true -> "Connection ok. Password required."
+                                else -> "Connection ok. Password not required."
                             },
-                            messageIsError = passkeyOnly,
+                            messageIsError = passwordUnsupported,
                             isPasswordRequired = status.authEnabled != false && status.passwordAuthEnabled != false,
                         )
                     }
@@ -91,7 +96,14 @@ class OnboardingViewModel(
         val headers = parseHeadersOrShowMessage(snapshot.customHeadersText) ?: return
         viewModelScope.launch {
             _state.update { it.copy(isBusy = true, message = null, messageIsError = false) }
-            runSuspendCatching { authRepository.configure(snapshot.serverUrl, snapshot.password, headers) }
+            runSuspendCatching {
+                authRepository.configure(
+                    snapshot.serverUrl,
+                    snapshot.password,
+                    headers,
+                    username = snapshot.username,
+                )
+            }
                 .onSuccess {
                     _state.update { it.copy(isBusy = false, isConnected = true) }
                 }
