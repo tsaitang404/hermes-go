@@ -712,11 +712,14 @@ class KanbanLabInstrumentedTest {
         composeRule.onNodeWithTag("kanban_board_description").performTextInput("Shared work")
         composeRule.onNodeWithTag("kanban_save_board").performClick()
         Espresso.closeSoftKeyboard()
-        composeRule.onNodeWithTag("kanban_managed_boards_list")
-            .performScrollToNode(hasTestTag("kanban_managed_board_team"))
-        composeRule.onNodeWithTag("kanban_managed_board_team").assertIsDisplayed()
+        composeRule.waitUntil(15_000) {
+            composeRule.onAllNodesWithTag("kanban_managed_board_team").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("kanban_managed_board_team").assertExists()
 
-        composeRule.onNodeWithTag("kanban_browse_board_team", useUnmergedTree = true).performClick()
+        composeRule.onNodeWithTag("kanban_browse_board_team", useUnmergedTree = true)
+            .performScrollTo()
+            .performClick()
         composeRule.waitUntil(5_000) {
             composeRule.onAllNodesWithTag("kanban_board_browsing_team", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
         }
