@@ -114,11 +114,11 @@ class AuthRepositoryTest {
             repository.configure(server.url("/").toString(), username = "alice", password = "secret")
 
             val requests = List(4) { server.takeRequest() }
-            assertEquals("/health", requests[0].path)
-            assertEquals("/api/status", requests[1].path)
-            assertEquals("/api/auth/providers", requests[2].path)
-            assertEquals("/auth/password-login", requests[3].path)
-            val loginBody = requests[3].body.readUtf8()
+            assertEquals("/health", requests[0].url.encodedPath)
+            assertEquals("/api/status", requests[1].url.encodedPath)
+            assertEquals("/api/auth/providers", requests[2].url.encodedPath)
+            assertEquals("/auth/password-login", requests[3].url.encodedPath)
+            val loginBody = requests[3].body?.utf8().orEmpty()
             assertTrue(loginBody.contains("\"provider\":\"local\""))
             assertTrue(loginBody.contains("\"username\":\"alice\""))
             assertTrue(loginBody.contains("\"password\":\"secret\""))
@@ -285,8 +285,8 @@ class AuthRepositoryTest {
             val repository = authRepository(registry, secretStore)
 
             assertTrue(repository.validateRestoredSession())
-            assertEquals("/api/auth/status", server.takeRequest().path)
-            assertEquals("/api/auth/me", server.takeRequest().path)
+            assertEquals("/api/auth/status", server.takeRequest().url.encodedPath)
+            assertEquals("/api/auth/me", server.takeRequest().url.encodedPath)
         } finally {
             server.close()
         }
