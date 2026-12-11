@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="hermesgo_app_icon_default" type="mipmap">@mipmap/hermesgo_app_icon_light</item>
+    <item name="hermesgo_app_icon_default_preview" type="drawable">@drawable/hermesgo_app_icon_light</item>
+</resources>

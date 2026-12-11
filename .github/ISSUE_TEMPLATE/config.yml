@@ -1,5 +1,11 @@
-blank_issues_enabled: true
+blank_issues_enabled: false
 contact_links:
-  - name: 先翻一眼 README
-    url: https://github.com/ccch1mneyyy/dsh-Go#readme
-    about: 安装、本机引擎、手机操控、远程主机这几块，README 和 docs/architecture.md 里基本都有
+  - name: Security vulnerability
+    url: https://github.com/uzairansaruzi/hermesgo/security/advisories/new
+    about: Please report security issues privately, not as public issues.
+  - name: hermes-webui (server) issues
+    url: https://github.com/nesquena/hermes-webui/issues
+    about: Bugs in the server itself belong in the upstream project.
+  - name: Questions and help
+    url: https://github.com/uzairansaruzi/hermesgo/discussions
+    about: Questions and help — ask in Discussions, not issues.
