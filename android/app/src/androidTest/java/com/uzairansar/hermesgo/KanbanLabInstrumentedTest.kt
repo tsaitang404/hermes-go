@@ -138,7 +138,10 @@ class KanbanLabInstrumentedTest {
                     request.url.encodedPath == "/api/kanban/board" && request.url.queryParameter("assignee") == "reviewer"
                 }
             }
-            composeRule.onNodeWithTag("kanban_profile_group_reviewer").assertIsDisplayed()
+            composeRule.waitUntil(timeoutMillis = 15_000) {
+                composeRule.onAllNodesWithTag("kanban_profile_group_reviewer").fetchSemanticsNodes().isNotEmpty()
+            }
+            composeRule.onNodeWithTag("kanban_profile_group_reviewer").performScrollTo().assertIsDisplayed()
 
             composeRule.onNodeWithTag("kanban_board_picker").performClick()
             composeRule.onNodeWithText("Release Board").performClick()
