@@ -50,7 +50,7 @@ jobs:
 
       - name: Install Android emulator SDK package
         run: |
-          sdkmanager --install "emulator"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "emulator"
           "$ANDROID_HOME/emulator/emulator" -version
 
       - name: Gradle cache
