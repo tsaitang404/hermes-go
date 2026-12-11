@@ -1,6 +1,6 @@
-# Contributor CI: build and run the full XCTest suite on every pull request
-# that touches app code. Docs-only PRs (markdown, docs/, community files) skip
-# the macOS runner entirely and pass via the cheap gate job.
+# Contributor CI: build and run the XCTest suite only when an iOS app, test,
+# project, or platform configuration file changes. Android has its own workflow,
+# so Android-only PRs pass via the cheap gate without waiting for a macOS runner.
 #
 # The required branch-protection check is "CI Gate", not "Build and Test":
 # a skipped required check would block merges forever, so the gate always
@@ -43,15 +43,15 @@ jobs:
             --paginate --jq '.[].filename')
           echo "Changed files:"
           echo "${files}"
-          # Fail closed: anything NOT on the docs-only allowlist triggers the
-          # full suite (including workflow, project, and config changes).
-          non_docs=$(echo "${files}" | grep -vE '^(docs/.*|LICENSE|\.gitignore|\.github/ISSUE_TEMPLATE/.*|\.github/CODEOWNERS|\.github/dependabot\.yml|\.github/FUNDING\.yml|.*\.md)$' || true)
-          if [[ -n "${non_docs}" ]]; then
-            echo "Non-docs changes detected — running the full suite:"
-            echo "${non_docs}"
+          # Only iOS app, test, Xcode project, and platform configuration changes
+          # need the macOS XCTest job. Android is validated by android-ci.yml.
+          ios_files=$(echo "${files}" | grep -E '^(HermesGo/.*|HermesGoTests/.*|HermesGoLiveActivityWidget/.*|HermesGoShareExtension/.*|HermesGo\.xcodeproj/.*|Config/.*|.*\.(swift|pbxproj|xcconfig|plist|entitlements)$)' || true)
+          if [[ -n "${ios_files}" ]]; then
+            echo "iOS changes detected — running the full XCTest suite:"
+            echo "${ios_files}"
             echo "run_ios=true" >> "$GITHUB_OUTPUT"
           else
-            echo "Docs-only change — skipping the macOS runner."
+            echo "No iOS app changes — skipping the macOS runner."
             echo "run_ios=false" >> "$GITHUB_OUTPUT"
           fi
 
