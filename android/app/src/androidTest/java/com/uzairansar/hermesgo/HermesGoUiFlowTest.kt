@@ -112,8 +112,8 @@ class HermesGoUiFlowTest {
 
         composeRule.onNodeWithText("Already have a server?").performClick()
         composeRule.onNodeWithContentDescription("Server URL").performTextInput(mockServer.url("/").toString())
-        composeRule.onNodeWithText("Advanced").performClick()
-        composeRule.waitUntil(timeoutMillis = 2_000) {
+        composeRule.onNodeWithContentDescription("Advanced").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithContentDescription("Custom Headers").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithContentDescription("Custom Headers")
