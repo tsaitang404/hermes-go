@@ -65,6 +65,41 @@ class AuthRepository(
     private suspend fun testConnection(
         client: HermesApiClient,
     ): AuthConnectionStatus {
+        // Dashboard-authenticated servers redirect /health to an HTML login page.
+        // /api/status remains a JSON endpoint and is the authoritative connectivity probe.
+        try {
+            val dashboardStatus = client.dashboardStatus()
+            val authRequired = dashboardStatus.authRequired
+            if (authRequired == null && dashboardStatus.status == "ok") {
+                val status = client.authStatus()
+                return AuthConnectionStatus(
+                    authEnabled = status.authEnabled,
+                    loggedIn = status.loggedIn,
+                    passwordAuthEnabled = status.passwordAuthEnabled,
+                )
+            }
+            if (authRequired == null) {
+                throw IllegalStateException("Could not determine whether this server requires sign-in.")
+            }
+            if (!authRequired) return AuthConnectionStatus(authEnabled = false, passwordAuthEnabled = true)
+
+            val passwordProviders = client.dashboardAuthProviders().providers.orEmpty()
+                .filter { it.supportsPassword == true }
+            val providerName = passwordProviders.singleOrNull()?.name?.takeIf { it.isNotBlank() }
+            if (passwordProviders.size > 1) {
+                throw IllegalStateException("This server has multiple username/password providers; Hermes Go needs a single provider.")
+            }
+            return AuthConnectionStatus(
+                authEnabled = true,
+                loggedIn = false,
+                passwordAuthEnabled = providerName != null,
+                dashboardPasswordProvider = providerName,
+            )
+        } catch (error: ApiError.Http) {
+            if (error.statusCode != 404) throw error
+        }
+
+        // Legacy Hermes servers without /api/status retain the old API probe.
         try {
             val health = client.health()
             if (health.status != "ok") throw ApiError.Http(200, "Unexpected health status.")
@@ -77,24 +112,7 @@ class AuthRepository(
         } catch (error: ApiError.Http) {
             if (error.statusCode != 404) throw error
         }
-
-        val dashboardStatus = client.dashboardStatus()
-        val authRequired = dashboardStatus.authRequired
-            ?: throw IllegalStateException("Could not determine whether this server requires sign-in.")
-        if (!authRequired) return AuthConnectionStatus(authEnabled = false, passwordAuthEnabled = true)
-
-        val passwordProviders = client.dashboardAuthProviders().providers.orEmpty()
-            .filter { it.supportsPassword == true }
-        val providerName = passwordProviders.singleOrNull()?.name?.takeIf { it.isNotBlank() }
-        if (passwordProviders.size > 1) {
-            throw IllegalStateException("This server has multiple username/password providers; Hermes Go needs a single provider.")
-        }
-        return AuthConnectionStatus(
-            authEnabled = true,
-            loggedIn = false,
-            passwordAuthEnabled = providerName != null,
-            dashboardPasswordProvider = providerName,
-        )
+        throw IllegalStateException("This server does not expose a supported Hermes API.")
     }
 
     suspend fun configure(
