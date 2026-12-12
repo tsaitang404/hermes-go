@@ -125,11 +125,11 @@ class HermesGoUiFlowTest {
         }
 
         composeRule.onNodeWithText("Connection ok. Password not required.").assertIsDisplayed()
-        val healthRequest = mockServer.takeRequest()
+        val statusRequest = mockServer.takeRequest()
         val authRequest = mockServer.takeRequest()
-        assertEquals("/health", healthRequest.url.encodedPath)
+        assertEquals("/api/status", statusRequest.url.encodedPath)
         assertEquals("/api/auth/status", authRequest.url.encodedPath)
-        assertEquals("id", healthRequest.headers["CF-Access-Client-Id"])
+        assertEquals("id", statusRequest.headers["CF-Access-Client-Id"])
         assertEquals("id", authRequest.headers["CF-Access-Client-Id"])
     }
 
@@ -198,7 +198,7 @@ class HermesGoUiFlowTest {
         composeRule.waitUntil(timeoutMillis = 10_000) { hasText("Connected") }
 
         composeRule.onNodeWithText("Connected").assertIsDisplayed()
-        assertEquals("/health", mockServer.takeRequest().url.encodedPath)
+        assertEquals("/api/status", mockServer.takeRequest().url.encodedPath)
         assertEquals("/api/auth/status", mockServer.takeRequest().url.encodedPath)
     }
 
@@ -2151,7 +2151,7 @@ class HermesGoUiFlowTest {
                 override fun dispatch(request: RecordedRequest): MockResponse {
                     addedServerRequests += "${request.method} ${request.url.encodedPath}"
                     return when (request.url.encodedPath) {
-                        "/health" -> json("""{"status":"ok"}""")
+                        "/api/status" -> json("""{"status":"ok"}""")
                         "/api/auth/status" -> json("""{"auth_enabled":false,"password_auth_enabled":true}""")
                         "/api/settings" -> {
                             if (request.method == "POST") {
@@ -2195,7 +2195,7 @@ class HermesGoUiFlowTest {
             server.dispatcher = object : Dispatcher() {
                 override fun dispatch(request: RecordedRequest): MockResponse {
                     return when (request.url.encodedPath) {
-                        "/health" -> json("""{"status":"ok"}""")
+                        "/api/status" -> json("""{"status":"ok"}""")
                         "/api/auth/status" -> json("""{"auth_enabled":false,"password_auth_enabled":true}""")
                         "/api/settings" -> {
                             if (request.method == "POST") {
