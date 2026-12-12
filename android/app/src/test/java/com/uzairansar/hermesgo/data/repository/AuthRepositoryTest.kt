@@ -98,7 +98,6 @@ class AuthRepositoryTest {
         val server = MockWebServer()
         try {
             server.start()
-            server.enqueue(MockResponse.Builder().code(404).body("{}\n").build())
             server.enqueue(json("""{"auth_required":true,"auth_flows":["cookie"]}"""))
             server.enqueue(json("""{"providers":[{"name":"local","supports_password":true}]}"""))
             server.enqueue(
@@ -113,12 +112,11 @@ class AuthRepositoryTest {
 
             repository.configure(server.url("/").toString(), username = "alice", password = "secret")
 
-            val requests = List(4) { server.takeRequest() }
-            assertEquals("/health", requests[0].url.encodedPath)
-            assertEquals("/api/status", requests[1].url.encodedPath)
-            assertEquals("/api/auth/providers", requests[2].url.encodedPath)
-            assertEquals("/auth/password-login", requests[3].url.encodedPath)
-            val loginBody = requests[3].body?.utf8().orEmpty()
+            val requests = List(3) { server.takeRequest() }
+            assertEquals("/api/status", requests[0].url.encodedPath)
+            assertEquals("/api/auth/providers", requests[1].url.encodedPath)
+            assertEquals("/auth/password-login", requests[2].url.encodedPath)
+            val loginBody = requests[2].body?.utf8().orEmpty()
             assertTrue(loginBody.contains("\"provider\":\"local\""))
             assertTrue(loginBody.contains("\"username\":\"alice\""))
             assertTrue(loginBody.contains("\"password\":\"secret\""))
