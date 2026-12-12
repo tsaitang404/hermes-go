@@ -41,6 +41,7 @@ data class AuthStatusResponse(
 @Serializable
 data class DashboardStatusResponse(
     @SerialName("auth_required") val authRequired: Boolean? = null,
+    val status: String? = null,
 )
 
 @Serializable
