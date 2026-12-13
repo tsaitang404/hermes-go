@@ -1,12 +1,9 @@
 package com.uzairansar.hermesgo.ui.onboarding
 
-import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
-import android.content.Intent
 import android.content.res.Configuration
-import android.net.Uri
 import android.view.HapticFeedbackConstants
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.animateContentSize
@@ -207,7 +204,6 @@ private fun OnboardingRouteContent(
                         hasCopied = hasCopiedAgentPrompt,
                         onCopy = { hasCopiedAgentPrompt = true },
                     )
-                    3 -> OnboardingTailscalePage()
                     else -> OnboardingConnectPage(
                         state = state,
                         onServerUrlChange = viewModel::updateServerUrl,
@@ -253,7 +249,7 @@ private fun OnboardingRouteContent(
             title = { Text(localizedString("Copy the setup prompt first")) },
             text = {
                 Text(
-                    localizedString("Copy the agent setup prompt on your desktop before continuing so Hermes Web UI and Tailscale are configured correctly."),
+                    localizedString("Copy the agent setup prompt on your desktop before continuing so Hermes Web UI is configured correctly."),
                 )
             },
             dismissButton = {
@@ -399,7 +395,7 @@ private fun WelcomeCopy(
             fontWeight = FontWeight.Bold,
         )
         Text(
-            text = localizedString("Connect to your self-hosted Web UI over Tailscale."),
+            text = localizedString("Connect to your self-hosted Web UI."),
             color = Color.White.copy(alpha = 0.58f),
             style = MaterialTheme.typography.bodyMedium,
         )
@@ -423,7 +419,7 @@ private fun WelcomeBadges() {
     )
     HeroBadge(
         icon = R.drawable.ic_hermesgo_git_branch,
-        title = "Tailscale ready",
+        title = "Ready to connect",
     )
 }
 
@@ -467,7 +463,7 @@ private fun OnboardingFeaturesPage() {
                 R.drawable.ic_hermesgo_chat_bubbles,
                 OnboardingGold,
                 "Chat with your Hermes agent from Android",
-                "Drive conversations from anywhere on your tailnet.",
+                "Drive conversations from anywhere.",
             ),
             OnboardingFeature(
                 R.drawable.ic_lucide_calendar_clock,
@@ -490,7 +486,7 @@ private fun OnboardingFeaturesPage() {
             OnboardingFeature(
                 R.drawable.ic_lucide_folder,
                 Color(0xFFFF9F0A),
-                "Self-hosted: your machine, your tailnet",
+                "Self-hosted: your machine",
                 "Your Hermes Web UI stays on hardware you control.",
             ),
         )
@@ -515,7 +511,7 @@ private fun OnboardingFeaturesPage() {
                 fontWeight = FontWeight.Bold,
             )
             Text(
-                localizedString("Your Hermes agent, reachable from Android over Tailscale."),
+                localizedString("Your Hermes agent, reachable from Android."),
                 color = Color.White.copy(alpha = 0.45f),
                 style = MaterialTheme.typography.bodyMedium,
                 textAlign = TextAlign.Center,
@@ -594,7 +590,7 @@ private fun OnboardingAgentPromptPage(
             stepNumber = 1,
             icon = R.drawable.ic_hermesgo_ellipsis,
             title = "Set up Hermes Web UI",
-            description = "Send this prompt to your Hermes Agent. It audits existing state, keeps Hermes Web UI on localhost, and configures private HTTPS with Tailscale Serve.",
+            description = "Send this prompt to your Hermes Agent. It audits existing state, keeps Hermes Web UI on localhost, and configures secure access.",
         )
         Column(
             modifier = Modifier
@@ -629,39 +625,6 @@ private fun OnboardingAgentPromptPage(
                     )
                     onCopy()
                 },
-            )
-        }
-    }
-}
-
-@Composable
-private fun OnboardingTailscalePage() {
-    val context = LocalContext.current
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 28.dp)
-            .padding(top = 24.dp, bottom = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(28.dp),
-    ) {
-        OnboardingStepHeader(
-            stepNumber = 2,
-            icon = R.drawable.ic_hermesgo_arrow_up,
-            title = "Install Tailscale on Android",
-            description = "Install Tailscale on your Android phone and sign into the same tailnet as your server. Your agent will reply with the exact URL to use on the next screen.",
-        )
-        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            TailscaleStep("1", "Install Tailscale from Google Play.")
-            TailscaleStep("2", "Sign in with the same account you used on your server.")
-            TailscaleStep("3", "Keep Tailscale connected while using Hermes Go.")
-            OnboardingActionButton(
-                label = localizedString("Get Tailscale on Google Play"),
-                icon = R.drawable.ic_hermesgo_external_link,
-                primary = false,
-                contentColor = OnboardingGold,
-                alignStart = true,
-                onClick = { openTailscale(context) },
             )
         }
     }
@@ -726,34 +689,6 @@ private fun OnboardingStepHeader(
 }
 
 @Composable
-private fun TailscaleStep(
-    number: String,
-    text: String,
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.Top,
-    ) {
-        Box(
-            modifier = Modifier
-                .size(23.dp)
-                .clip(CircleShape)
-                .background(OnboardingGold),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(number, color = Color.Black, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-        }
-        Text(
-            text,
-            modifier = Modifier.weight(1f),
-            color = Color.White.copy(alpha = 0.72f),
-            style = MaterialTheme.typography.bodyMedium,
-        )
-    }
-}
-
-@Composable
 private fun OnboardingConnectPage(
     state: OnboardingUiState,
     onServerUrlChange: (String) -> Unit,
@@ -781,7 +716,7 @@ private fun OnboardingConnectPage(
                 fontWeight = FontWeight.Bold,
             )
             Text(
-                localizedString("Enter the exact HTTPS Tailscale Serve URL your agent returned, for example `https://server.tailnet-name.ts.net`."),
+                localizedString("Enter the exact HTTPS server URL your agent returned, for example `https://server.example.com`."),
                 color = Color.White.copy(alpha = 0.5f),
                 style = MaterialTheme.typography.bodySmall,
             )
@@ -792,7 +727,7 @@ private fun OnboardingConnectPage(
                 icon = R.drawable.ic_hermesgo_external_link,
                 value = state.serverUrl,
                 onValueChange = onServerUrlChange,
-                placeholder = "https://server.tailnet-name.ts.net",
+                placeholder = "https://server.example.com",
                 keyboardOptions = KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Uri),
                 enabled = !state.isBusy,
             )
@@ -1197,22 +1132,5 @@ private fun OnboardingActionButton(
                 overflow = TextOverflow.Ellipsis,
             )
         }
-    }
-}
-
-private fun openTailscale(context: Context) {
-    val playStoreIntent = Intent(
-        Intent.ACTION_VIEW,
-        Uri.parse(OnboardingFlowPolicy.TailscalePlayStoreUri),
-    ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-    try {
-        context.startActivity(playStoreIntent)
-    } catch (_: ActivityNotFoundException) {
-        context.startActivity(
-            Intent(
-                Intent.ACTION_VIEW,
-                Uri.parse(OnboardingFlowPolicy.TailscalePlayStoreFallbackUrl),
-            ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-        )
     }
 }

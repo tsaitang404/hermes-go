@@ -285,7 +285,6 @@
     <string name="l10n_754164850f38c1ec" formatted="false">"الإعداد"</string>
     <string name="l10n_39f7b080f885277a" formatted="false">"تعارض"</string>
     <string name="l10n_b65463cb6a42a17d" formatted="false">"اتصال"</string>
-    <string name="l10n_a7ae36ffe31be847" formatted="false">"اتصل بواجهة Web UI ذاتية الاستضافة عبر Tailscale."</string>
     <string name="l10n_c2f9b7b4897f03f9" formatted="false">"متصل"</string>
     <string name="l10n_b6193a623214ca6b" formatted="false">"ترويسات الاتصال"</string>
     <string name="l10n_9cfc421d7923ca35" formatted="false">"الاتصال سليم. كلمة المرور غير مطلوبة."</string>
@@ -306,7 +305,6 @@
     <string name="l10n_abc94cbf067b91d1" formatted="false">"نسخ مطالبة إعداد العميل"</string>
     <string name="l10n_6c10692719e62d76" formatted="false">"نسخ التعليمات البرمجية"</string>
     <string name="l10n_dcf5b41b80107dd0" formatted="false">"نسخ المطالبة"</string>
-    <string name="l10n_33a88f8cfe974f48" formatted="false">"انسخ مطالبة إعداد العميل على سطح المكتب قبل المتابعة لضمان إعداد Hermes Web UI وTailscale بشكل صحيح."</string>
     <string name="l10n_91a79b0592562aac" formatted="false">"انسخ مطالبة الإعداد أولًا"</string>
     <string name="l10n_64ae43e8fe76204a" formatted="false">"التكلفة"</string>
     <string name="l10n_ab38bcf03b447143" formatted="false">"تعذّر تحميل التحليلات"</string>
@@ -408,7 +406,6 @@
     <string name="l10n_e9b450d14bc2363d" formatted="false">"تم"</string>
     <string name="l10n_3c424e9b233642b3" formatted="false">"انقر مرتين لطيّ التفاصيل."</string>
     <string name="l10n_a8598dd571b2f315" formatted="false">"انقر مرتين لتوسيع التفاصيل."</string>
-    <string name="l10n_a152c9a07dc3c34d" formatted="false">"أدِر المحادثات من أي مكان على شبكة tailnet الخاصة بك."</string>
     <string name="l10n_972d57379db3e5be" formatted="false">"تكرار"</string>
     <string name="l10n_13f7aee77892fd5f" formatted="false">"سابقًا"</string>
     <string name="l10n_5301648dcf6b53ce" formatted="false">"تحرير"</string>
@@ -431,8 +428,6 @@
     <string name="l10n_a382f1a60bd5b979" formatted="false">"أدخل اسم مشروع."</string>
     <string name="l10n_598b3a1a236fcb2e" formatted="false">"أدخل ردًا قبل الإرسال."</string>
     <string name="l10n_6f7c983d3b97261c" formatted="false">"أدخل عنوان جلسة."</string>
-    <string name="l10n_e64bedf7e5b25d1f" formatted="false">"أدخل عنوان URL صالحًا للخادم، على سبيل المثال https://hermes.yourdomain.com أو http://&lt;server-tailscale-ip&gt;:8787."</string>
-    <string name="l10n_6332c9abaf956af9" formatted="false">"أدخل عنوان HTTPS الدقيق لـ Tailscale Serve الذي أعاده وكيلك، على سبيل المثال `https://server.tailnet-name.ts.net`."</string>
     <string name="l10n_8f6e7265b4a4d570" formatted="false">"أدخل كلمة مرور الخادم."</string>
     <string name="l10n_7f2f6a15cf8da2b2" formatted="false">"خطأ"</string>
     <string name="l10n_09c1adde10c57e5f" formatted="false">"خطأ: %@"</string>
@@ -473,7 +468,6 @@
     <string name="l10n_18c5d0c308a1a5ba" formatted="false">"تفريع المحادثة"</string>
     <string name="l10n_464c7b9bef5b2b78" formatted="false">"العنوان الكامل"</string>
     <string name="l10n_bd2cb051773a703f" formatted="false">"ابدأ الآن"</string>
-    <string name="l10n_45a222f93aa140d2" formatted="false">"احصل على Tailscale من App Store"</string>
     <string name="l10n_5819778898df55e3" formatted="false">"Git"</string>
     <string name="l10n_788b04d8253b1924" formatted="false">"فشل إجراء Git"</string>
     <string name="l10n_421e52475b647f0b" formatted="false">"إجراءات جيت"</string>
@@ -518,13 +512,9 @@
     <string name="l10n_b568d47f2e244743" formatted="false">"المدخلات"</string>
     <string name="l10n_8add24d1ca3e089c" formatted="false">"رموز المدخلات"</string>
     <string name="l10n_b4510362a5c539d9" formatted="false">"إحصاءات"</string>
-    <string name="l10n_40c5135256843919" formatted="false">"ثبّت Tailscale من App Store."</string>
-    <string name="l10n_d8a2f4babc451c93" formatted="false">"تثبيت Tailscale على iPhone"</string>
-    <string name="l10n_4e73a74600447ea9" formatted="false">"ثبّت Tailscale على iPhone وسجّل الدخول إلى الشبكة tailnet نفسها التي يستخدمها خادمك. سيردّ وكيلك بعنوان URL الدقيق لاستخدامه في الشاشة التالية."</string>
     <string name="l10n_94dc8e4a59fafe99" formatted="false">"التفاعل"</string>
     <string name="l10n_f3068db36e4be906" formatted="false">"تمّت مقاطعة الردّ الحالي وأُدرجت رسالتك في قائمة الانتظار لإرسالها تاليًا."</string>
     <string name="l10n_3895546730917a69" formatted="false">"كانبان"</string>
-    <string name="l10n_81709e9fbfeebf3e" formatted="false">"أبقِ Tailscale متصلًا أثناء استخدام Hermes Go."</string>
     <string name="l10n_61737de78417a6fe" formatted="false">"تم إعداد المفتاح"</string>
     <string name="l10n_d1c69a859a9638b2" formatted="false">"الأخير"</string>
     <string name="l10n_17672aec29094ac4" formatted="false">"آخر %lld يوم"</string>
@@ -688,7 +678,6 @@
     <string name="l10n_da234e594dde8f23" formatted="false">"يفتح الإعدادات. اضغط مطولًا لتبديل الخوادم."</string>
     <string name="l10n_d1178cbb9b5accbf" formatted="false">"يفتح في المتصفح الخارجي"</string>
     <string name="l10n_ac12ac6539a694e3" formatted="false">"يفتح تفاصيل الخادم للتبديل أو التحرير أو الإزالة."</string>
-    <string name="l10n_bf2528d0d549e764" formatted="false">"يفتح صفحة Tailscale في App Store."</string>
     <string name="l10n_c0f86d2a4e548717" formatted="false">"يفتح محرّر ترويسات الطلب المخصّصة."</string>
     <string name="l10n_d381d212e5455e71" formatted="false">"يفتح مُنتقي النموذج الافتراضي."</string>
     <string name="l10n_da5bd75cb3611219" formatted="false">"يفتح مُنتقي ملف التعريف الافتراضي."</string>
@@ -900,13 +889,11 @@
     <string name="l10n_9a976fc228b6b336" formatted="false">"محدّد"</string>
     <string name="l10n_0aae15870d3bd80b" formatted="false">"الملف المحدّد"</string>
     <string name="l10n_21b0dd39a027306d" formatted="false">"محدّد، %@"</string>
-    <string name="l10n_d8e7b0cfe83f1b2a" formatted="false">"مستضاف ذاتيًا: جهازك، وشبكتك tailnet"</string>
     <string name="l10n_9bc2575c3930437e" formatted="false">"إرسال"</string>
     <string name="l10n_4be421ad00c8e5ea" formatted="false">"الإرسال أثناء الرد"</string>
     <string name="l10n_d7446f460992044a" formatted="false">"أرسل `/%@ &lt;message&gt;` لاستخدام هذه المهارة."</string>
     <string name="l10n_8b2c12c5d4d5965d" formatted="false">"أرسل رسالة لبدء المحادثة."</string>
     <string name="l10n_b57718ffcace839f" formatted="false">"الإرسال بعد الردّ"</string>
-    <string name="l10n_fb8e5450e7708ea1" formatted="false">"أرسل هذا المُوجّه إلى وكيل Hermes الخاص بك. فهو يراجع الحالة الحالية، ويبقي Hermes Web UI على المضيف المحلي، ويهيّئ HTTPS خاصًا باستخدام Tailscale Serve."</string>
     <string name="l10n_13e251839c1cbadc" formatted="false">"تُرسَل مع كل طلب إلى خادمك، بما في ذلك الوسائط والبث المباشر. استخدمها لوكيل عكسي (مثل Authentik) أو مصادقة الرمز، مثل ترويسة Authorization."</string>
     <string name="l10n_97dda3da38b6e1bf" formatted="false">"افصل بين أسماء المهارات بفواصل."</string>
     <string name="l10n_cb0cb170d106f8e8" formatted="false">"خادم"</string>
@@ -1017,7 +1004,6 @@
     <string name="l10n_bbaee64527559bde" formatted="false">"يبدأ تبديل ملفات التعريف جلسة منفصلة بحيث لا يُعاد وسم هذا النص."</string>
     <string name="l10n_8c8980ce161092a7" formatted="false">"التبديل..."</string>
     <string name="l10n_bc0792d8dc81e8aa" formatted="false">"النظام"</string>
-    <string name="l10n_9270eb8bf62589c2" formatted="false">"Tailscale جاهز"</string>
     <string name="l10n_e4114f2bfaf8e88d" formatted="false">"انقر على \"محادثة\" للبدء."</string>
     <string name="l10n_7bb0ddf9221c03b8" formatted="false">"مهمة"</string>
     <string name="l10n_b41eb6f08c8b078b" formatted="false">"إجراءات المهمة"</string>
@@ -1252,7 +1238,6 @@
     <string name="l10n_d21130351686127c" formatted="false">"ستعود إلى المقدمة وستحتاج إلى عنوان URL للخادم وكلمة المرور لتسجيل الدخول مرة أخرى."</string>
     <string name="l10n_22b34eb125f0f1ee" formatted="false">"ستبدّل إلى خادم آخر مُهيَّأ. سجّل الدخول مرة أخرى لاستخدام هذا الخادم."</string>
     <string name="l10n_a7355287e63a4595" formatted="false">"يظل Hermes Web UI الخاص بك على أجهزة تتحكم فيها."</string>
-    <string name="l10n_0b05d4e5dfddc460" formatted="false">"وكيل Hermes الخاص بك، يمكن الوصول إليه من iPhone عبر Tailscale."</string>
     <string name="l10n_d621853ee2b94ab0" formatted="false">"سيتم تجاهل مسودتك المحلية."</string>
     <string name="l10n_1735ecf6cc9d21df" formatted="false">"انتهت صلاحية جلستك. سجّل الدخول مرة أخرى."</string>
     <string name="l10n_46aa126e081be313" formatted="false">"شجرة العمل الخاصة بك نظيفة."</string>
@@ -1261,7 +1246,6 @@
     <string name="l10n_e7ad1b4ded567195" formatted="false">"تغيير مساحة العمل"</string>
     <string name="l10n_f8df8688b7795100" formatted="false">"تركيز الموضوع"</string>
     <string name="l10n_9eb557225fd35ce8" formatted="false">"hermesgo/my-feature"</string>
-    <string name="l10n_4b65670e7542c392" formatted="false">"حظر iOS اتصال HTTP غير الآمن هذا. استخدم HTTPS، أو استخدم عنوان IP من Tailscale ضمن النطاق 100.64.0.0/10."</string>
     <string name="l10n_f9f9a298a808ea07" formatted="false">"إشعارات iOS مسموح بها."</string>
     <string name="l10n_d9f7c3b7fdd5b568" formatted="false">"إشعارات iOS مُعطَّلة."</string>
     <string name="l10n_7345c96c4e11cc14" formatted="false">"لم يُطلَب إذن iOS."</string>
@@ -1347,8 +1331,6 @@
     <string name="l10n_6ffbb15ebde8242f" formatted="false">"إشعارات Android مُعطَّلة."</string>
     <string name="l10n_65f5f6f5ac859134" formatted="false">"تحدّث مع عميل Hermes من Android"</string>
     <string name="l10n_9aae4001f785c3f9" formatted="false">"تحكّم في عميل Hermes من iPhone أو iPad."</string>
-    <string name="l10n_988fc6350ab87756" formatted="false">"احصل على Tailscale من Google Play"</string>
-    <string name="l10n_e972ad1daa70f255" formatted="false">"وكيل Hermes الخاص بك، يمكن الوصول إليه من Android عبر Tailscale."</string>
     <string name="l10n_b9cba9b2cbc1433d" formatted="false">"%lld جلسة مؤرشفة"</string>
     <string name="l10n_e926bfb2bfdf0fb3" formatted="false">"%lld جلسات مؤرشفة"</string>
     <string name="l10n_a91bcce893b5de90" formatted="false">"دائمًا"</string>

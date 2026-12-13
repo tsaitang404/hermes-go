@@ -284,13 +284,30 @@ def main() -> None:
     parser.add_argument("--check", action="store_true", help="Fail if generated files are stale.")
     args = parser.parse_args()
     catalog = json.loads(SOURCE.read_text(encoding="utf-8"))
-    entries = catalog.get("strings", {})
+    entries = {
+        key: value
+        for key, value in catalog.get("strings", {}).items()
+        if not any(token in key.lower() for token in ("tailscale", "tailnet", "100.64"))
+    }
     if not isinstance(entries, dict) or not entries:
         raise SystemExit(f"No strings found in {SOURCE}")
     alias_catalog = json.loads(ALIASES_SOURCE.read_text(encoding="utf-8"))
     supplemental = json.loads(SUPPLEMENTAL_SOURCE.read_text(encoding="utf-8"))
-    aliases = alias_catalog.get("aliases", {})
-    platform_aliases = alias_catalog.get("platform_aliases", {})
+    aliases = {
+        key: value
+        for key, value in alias_catalog.get("aliases", {}).items()
+        if not any(token in key.lower() for token in ("tailscale", "tailnet", "100.64"))
+    }
+    platform_aliases = {
+        key: value
+        for key, value in alias_catalog.get("platform_aliases", {}).items()
+        if not any(token in key.lower() for token in ("tailscale", "tailnet", "100.64"))
+    }
+    supplemental = {
+        key: value
+        for key, value in supplemental.items()
+        if not any(token in key.lower() for token in ("tailscale", "tailnet", "100.64"))
+    }
     missing_sources = sorted(
         ({*aliases.values()} | {value["source"] for value in platform_aliases.values()}) - set(entries)
     )

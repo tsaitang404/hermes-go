@@ -285,7 +285,6 @@
     <string name="l10n_754164850f38c1ec" formatted="false">"設定"</string>
     <string name="l10n_39f7b080f885277a" formatted="false">"衝突"</string>
     <string name="l10n_b65463cb6a42a17d" formatted="false">"連線"</string>
-    <string name="l10n_a7ae36ffe31be847" formatted="false">"透過 Tailscale 連線到你自行架設的 Web UI。"</string>
     <string name="l10n_c2f9b7b4897f03f9" formatted="false">"已連線"</string>
     <string name="l10n_b6193a623214ca6b" formatted="false">"連線標頭"</string>
     <string name="l10n_9cfc421d7923ca35" formatted="false">"連線正常。無需密碼。"</string>
@@ -306,7 +305,6 @@
     <string name="l10n_abc94cbf067b91d1" formatted="false">"複製代理人設定提示詞"</string>
     <string name="l10n_6c10692719e62d76" formatted="false">"複製程式碼"</string>
     <string name="l10n_dcf5b41b80107dd0" formatted="false">"複製提示詞"</string>
-    <string name="l10n_33a88f8cfe974f48" formatted="false">"繼續之前，請先在你的桌面端複製代理人設定提示詞，以便正確設定 Hermes Web UI 和 Tailscale。"</string>
     <string name="l10n_91a79b0592562aac" formatted="false">"請先複製設定提示詞"</string>
     <string name="l10n_64ae43e8fe76204a" formatted="false">"費用"</string>
     <string name="l10n_ab38bcf03b447143" formatted="false">"無法載入分析資料"</string>
@@ -408,7 +406,6 @@
     <string name="l10n_e9b450d14bc2363d" formatted="false">"完成"</string>
     <string name="l10n_3c424e9b233642b3" formatted="false">"點兩下以收合詳細資料。"</string>
     <string name="l10n_a8598dd571b2f315" formatted="false">"點兩下以展開詳細資料。"</string>
-    <string name="l10n_a152c9a07dc3c34d" formatted="false">"在你 tailnet 上的任何位置推動對話。"</string>
     <string name="l10n_972d57379db3e5be" formatted="false">"複製"</string>
     <string name="l10n_13f7aee77892fd5f" formatted="false">"更早"</string>
     <string name="l10n_5301648dcf6b53ce" formatted="false">"編輯"</string>
@@ -431,8 +428,6 @@
     <string name="l10n_a382f1a60bd5b979" formatted="false">"請輸入專案名稱。"</string>
     <string name="l10n_598b3a1a236fcb2e" formatted="false">"提交前請先輸入回覆。"</string>
     <string name="l10n_6f7c983d3b97261c" formatted="false">"請輸入工作階段標題。"</string>
-    <string name="l10n_e64bedf7e5b25d1f" formatted="false">"請輸入有效的伺服器 URL，例如 https://hermes.yourdomain.com 或 http://&lt;server-tailscale-ip&gt;:8787。"</string>
-    <string name="l10n_6332c9abaf956af9" formatted="false">"請輸入代理人傳回的確切 Tailscale Serve HTTPS URL，例如 `https://server.tailnet-name.ts.net`。"</string>
     <string name="l10n_8f6e7265b4a4d570" formatted="false">"請輸入伺服器密碼。"</string>
     <string name="l10n_7f2f6a15cf8da2b2" formatted="false">"錯誤"</string>
     <string name="l10n_09c1adde10c57e5f" formatted="false">"錯誤：%@"</string>
@@ -473,7 +468,6 @@
     <string name="l10n_18c5d0c308a1a5ba" formatted="false">"分叉對話"</string>
     <string name="l10n_464c7b9bef5b2b78" formatted="false">"完整標題"</string>
     <string name="l10n_bd2cb051773a703f" formatted="false">"開始使用"</string>
-    <string name="l10n_45a222f93aa140d2" formatted="false">"在 App Store 取得 Tailscale"</string>
     <string name="l10n_5819778898df55e3" formatted="false">"Git"</string>
     <string name="l10n_788b04d8253b1924" formatted="false">"Git 操作失敗"</string>
     <string name="l10n_421e52475b647f0b" formatted="false">"Git 操作"</string>
@@ -518,13 +512,9 @@
     <string name="l10n_b568d47f2e244743" formatted="false">"輸入"</string>
     <string name="l10n_8add24d1ca3e089c" formatted="false">"輸入權杖"</string>
     <string name="l10n_b4510362a5c539d9" formatted="false">"分析"</string>
-    <string name="l10n_40c5135256843919" formatted="false">"從 App Store 安裝 Tailscale。"</string>
-    <string name="l10n_d8a2f4babc451c93" formatted="false">"在 iPhone 上安裝 Tailscale"</string>
-    <string name="l10n_4e73a74600447ea9" formatted="false">"在 iPhone 上安裝 Tailscale，並登入與伺服器相同的 tailnet。下一個畫面中，代理會回覆要使用的確切 URL。"</string>
     <string name="l10n_94dc8e4a59fafe99" formatted="false">"互動"</string>
     <string name="l10n_f3068db36e4be906" formatted="false">"已中斷目前的回覆，並將你的訊息排入佇列，下一輪傳送。"</string>
     <string name="l10n_3895546730917a69" formatted="false">"看板"</string>
-    <string name="l10n_81709e9fbfeebf3e" formatted="false">"使用 Hermes Go 時保持 Tailscale 連線。"</string>
     <string name="l10n_61737de78417a6fe" formatted="false">"已設定金鑰"</string>
     <string name="l10n_d1c69a859a9638b2" formatted="false">"最近"</string>
     <string name="l10n_17672aec29094ac4" formatted="false">"最近 %lld 天"</string>
@@ -688,7 +678,6 @@
     <string name="l10n_da234e594dde8f23" formatted="false">"開啟「設定」。長按可切換伺服器。"</string>
     <string name="l10n_d1178cbb9b5accbf" formatted="false">"在外部瀏覽器中開啟"</string>
     <string name="l10n_ac12ac6539a694e3" formatted="false">"開啟伺服器詳細資訊，以切換、編輯或移除。"</string>
-    <string name="l10n_bf2528d0d549e764" formatted="false">"開啟 App Store 中的 Tailscale 頁面。"</string>
     <string name="l10n_c0f86d2a4e548717" formatted="false">"開啟自訂請求標頭編輯器。"</string>
     <string name="l10n_d381d212e5455e71" formatted="false">"開啟預設模型選擇器。"</string>
     <string name="l10n_da5bd75cb3611219" formatted="false">"開啟預設設定檔選擇器。"</string>
@@ -900,13 +889,11 @@
     <string name="l10n_9a976fc228b6b336" formatted="false">"已選取"</string>
     <string name="l10n_0aae15870d3bd80b" formatted="false">"已選取的檔案"</string>
     <string name="l10n_21b0dd39a027306d" formatted="false">"已選取，%@"</string>
-    <string name="l10n_d8e7b0cfe83f1b2a" formatted="false">"自行架設：你的機器，你的 tailnet"</string>
     <string name="l10n_9bc2575c3930437e" formatted="false">"傳送"</string>
     <string name="l10n_4be421ad00c8e5ea" formatted="false">"回覆時傳送"</string>
     <string name="l10n_d7446f460992044a" formatted="false">"傳送 `/%@ &lt;message&gt;` 以使用此技能。"</string>
     <string name="l10n_8b2c12c5d4d5965d" formatted="false">"傳送訊息以開始對話。"</string>
     <string name="l10n_b57718ffcace839f" formatted="false">"回覆後傳送"</string>
-    <string name="l10n_fb8e5450e7708ea1" formatted="false">"將此提示傳送給你的 Hermes 代理。它會檢查現有狀態、讓 Hermes Web UI 保持在 localhost，並使用 Tailscale Serve 設定私人 HTTPS。"</string>
     <string name="l10n_13e251839c1cbadc" formatted="false">"隨發往伺服器的每個請求一起傳送，包括媒體和即時串流。可用於反向代理（如 Authentik）或權杖驗證，例如 Authorization 標頭。"</string>
     <string name="l10n_97dda3da38b6e1bf" formatted="false">"技能名稱之間以逗號分隔。"</string>
     <string name="l10n_cb0cb170d106f8e8" formatted="false">"伺服器"</string>
@@ -1017,7 +1004,6 @@
     <string name="l10n_bbaee64527559bde" formatted="false">"切換設定檔會開始一個獨立的工作階段，因此此對話記錄不會被重新標記。"</string>
     <string name="l10n_8c8980ce161092a7" formatted="false">"切換..."</string>
     <string name="l10n_bc0792d8dc81e8aa" formatted="false">"系統"</string>
-    <string name="l10n_9270eb8bf62589c2" formatted="false">"Tailscale 就緒"</string>
     <string name="l10n_e4114f2bfaf8e88d" formatted="false">"輕觸「聊天」開始。"</string>
     <string name="l10n_7bb0ddf9221c03b8" formatted="false">"工作"</string>
     <string name="l10n_b41eb6f08c8b078b" formatted="false">"工作操作"</string>
@@ -1252,7 +1238,6 @@
     <string name="l10n_d21130351686127c" formatted="false">"你將返回引導流程，並需要伺服器 URL 和密碼才能重新登入。"</string>
     <string name="l10n_22b34eb125f0f1ee" formatted="false">"你將切換到另一台已設定的伺服器。若要使用此伺服器，請重新登入。"</string>
     <string name="l10n_a7355287e63a4595" formatted="false">"你的 Hermes Web UI 始終執行在你掌控的硬體上。"</string>
-    <string name="l10n_0b05d4e5dfddc460" formatted="false">"你的 Hermes 代理，可透過 Tailscale 從 iPhone 存取。"</string>
     <string name="l10n_d621853ee2b94ab0" formatted="false">"您的本地草稿將被丟棄。"</string>
     <string name="l10n_1735ecf6cc9d21df" formatted="false">"你的工作階段已過期。請重新登入。"</string>
     <string name="l10n_46aa126e081be313" formatted="false">"你的工作樹是乾淨的。"</string>
@@ -1261,7 +1246,6 @@
     <string name="l10n_e7ad1b4ded567195" formatted="false">"切換工作區"</string>
     <string name="l10n_f8df8688b7795100" formatted="false">"聚焦主題"</string>
     <string name="l10n_9eb557225fd35ce8" formatted="false">"hermesgo/my-feature"</string>
-    <string name="l10n_4b65670e7542c392" formatted="false">"iOS 阻擋了此不安全的 HTTP 連線。請使用 HTTPS，或使用 100.64.0.0/10 範圍內的 Tailscale IP。"</string>
     <string name="l10n_f9f9a298a808ea07" formatted="false">"已允許 iOS 通知。"</string>
     <string name="l10n_d9f7c3b7fdd5b568" formatted="false">"已停用 iOS 通知。"</string>
     <string name="l10n_7345c96c4e11cc14" formatted="false">"尚未請求 iOS 權限。"</string>
@@ -1347,8 +1331,6 @@
     <string name="l10n_6ffbb15ebde8242f" formatted="false">"已停用 Android 通知。"</string>
     <string name="l10n_65f5f6f5ac859134" formatted="false">"在 Android 上與你的 Hermes 代理人聊天"</string>
     <string name="l10n_9aae4001f785c3f9" formatted="false">"在 iPhone 或 iPad 上控制你的 Hermes 代理人。"</string>
-    <string name="l10n_988fc6350ab87756" formatted="false">"在 Google Play 取得 Tailscale"</string>
-    <string name="l10n_e972ad1daa70f255" formatted="false">"你的 Hermes 代理，可透過 Tailscale 從 Android 存取。"</string>
     <string name="l10n_b9cba9b2cbc1433d" formatted="false">"%lld 個已封存工作階段"</string>
     <string name="l10n_e926bfb2bfdf0fb3" formatted="false">"%lld 個已封存工作階段"</string>
     <string name="l10n_a91bcce893b5de90" formatted="false">"永遠"</string>

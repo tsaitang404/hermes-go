@@ -285,7 +285,6 @@
     <string name="l10n_754164850f38c1ec" formatted="false">"Konfiguration"</string>
     <string name="l10n_39f7b080f885277a" formatted="false">"Konflikt"</string>
     <string name="l10n_b65463cb6a42a17d" formatted="false">"Verbinden"</string>
-    <string name="l10n_a7ae36ffe31be847" formatted="false">"Verbinde dich über Tailscale mit deiner selbst gehosteten Web-UI."</string>
     <string name="l10n_c2f9b7b4897f03f9" formatted="false">"Verbunden"</string>
     <string name="l10n_b6193a623214ca6b" formatted="false">"Verbindungs-Header"</string>
     <string name="l10n_9cfc421d7923ca35" formatted="false">"Verbindung in Ordnung. Kein Passwort erforderlich."</string>
@@ -306,7 +305,6 @@
     <string name="l10n_abc94cbf067b91d1" formatted="false">"Agent-Einrichtungs-Prompt kopieren"</string>
     <string name="l10n_6c10692719e62d76" formatted="false">"Code kopieren"</string>
     <string name="l10n_dcf5b41b80107dd0" formatted="false">"Prompt kopieren"</string>
-    <string name="l10n_33a88f8cfe974f48" formatted="false">"Kopiere den Agent-Einrichtungs-Prompt auf deinem Desktop, bevor du fortfährst, damit Hermes Web UI und Tailscale korrekt konfiguriert sind."</string>
     <string name="l10n_91a79b0592562aac" formatted="false">"Kopiere zuerst den Einrichtungs-Prompt"</string>
     <string name="l10n_64ae43e8fe76204a" formatted="false">"Kosten"</string>
     <string name="l10n_ab38bcf03b447143" formatted="false">"Analysen konnten nicht geladen werden"</string>
@@ -408,7 +406,6 @@
     <string name="l10n_e9b450d14bc2363d" formatted="false">"Fertig"</string>
     <string name="l10n_3c424e9b233642b3" formatted="false">"Doppeltippen, um Details einzuklappen."</string>
     <string name="l10n_a8598dd571b2f315" formatted="false">"Doppeltippen, um Details auszuklappen."</string>
-    <string name="l10n_a152c9a07dc3c34d" formatted="false">"Steuere Unterhaltungen von überall in deinem Tailnet."</string>
     <string name="l10n_972d57379db3e5be" formatted="false">"Duplizieren"</string>
     <string name="l10n_13f7aee77892fd5f" formatted="false">"Früher"</string>
     <string name="l10n_5301648dcf6b53ce" formatted="false">"Bearbeiten"</string>
@@ -431,8 +428,6 @@
     <string name="l10n_a382f1a60bd5b979" formatted="false">"Gib einen Projektnamen ein."</string>
     <string name="l10n_598b3a1a236fcb2e" formatted="false">"Gib eine Antwort ein, bevor du sie absendest."</string>
     <string name="l10n_6f7c983d3b97261c" formatted="false">"Gib einen Sitzungstitel ein."</string>
-    <string name="l10n_e64bedf7e5b25d1f" formatted="false">"Gib eine gültige Server-URL ein, zum Beispiel https://hermes.yourdomain.com oder http://&lt;server-tailscale-ip&gt;:8787."</string>
-    <string name="l10n_6332c9abaf956af9" formatted="false">"Gib die genaue HTTPS-URL von Tailscale Serve ein, die dein Agent zurückgegeben hat, zum Beispiel `https://server.tailnet-name.ts.net`."</string>
     <string name="l10n_8f6e7265b4a4d570" formatted="false">"Gib das Server-Passwort ein."</string>
     <string name="l10n_7f2f6a15cf8da2b2" formatted="false">"Fehler"</string>
     <string name="l10n_09c1adde10c57e5f" formatted="false">"Fehler: %@"</string>
@@ -473,7 +468,6 @@
     <string name="l10n_18c5d0c308a1a5ba" formatted="false">"Unterhaltung verzweigen"</string>
     <string name="l10n_464c7b9bef5b2b78" formatted="false">"Vollständiger Titel"</string>
     <string name="l10n_bd2cb051773a703f" formatted="false">"Loslegen"</string>
-    <string name="l10n_45a222f93aa140d2" formatted="false">"Tailscale im App Store holen"</string>
     <string name="l10n_5819778898df55e3" formatted="false">"Git"</string>
     <string name="l10n_788b04d8253b1924" formatted="false">"Git-Aktion fehlgeschlagen"</string>
     <string name="l10n_421e52475b647f0b" formatted="false">"Git-Aktionen"</string>
@@ -518,13 +512,9 @@
     <string name="l10n_b568d47f2e244743" formatted="false">"Eingabe"</string>
     <string name="l10n_8add24d1ca3e089c" formatted="false">"Eingabe-Tokens"</string>
     <string name="l10n_b4510362a5c539d9" formatted="false">"Einblicke"</string>
-    <string name="l10n_40c5135256843919" formatted="false">"Installiere Tailscale aus dem App Store."</string>
-    <string name="l10n_d8a2f4babc451c93" formatted="false">"Tailscale auf dem iPhone installieren"</string>
-    <string name="l10n_4e73a74600447ea9" formatted="false">"Installiere Tailscale auf deinem iPhone und melde dich im selben Tailnet wie dein Server an. Dein Agent antwortet auf dem nächsten Bildschirm mit der genauen URL, die du verwenden sollst."</string>
     <string name="l10n_94dc8e4a59fafe99" formatted="false">"Interaktion"</string>
     <string name="l10n_f3068db36e4be906" formatted="false">"Die aktuelle Antwort wurde unterbrochen und deine Nachricht wird als Nächstes gesendet."</string>
     <string name="l10n_3895546730917a69" formatted="false">"Kanban"</string>
-    <string name="l10n_81709e9fbfeebf3e" formatted="false">"Halte Tailscale verbunden, während du Hermes Go verwendest."</string>
     <string name="l10n_61737de78417a6fe" formatted="false">"Schlüssel konfiguriert"</string>
     <string name="l10n_d1c69a859a9638b2" formatted="false">"Letzte"</string>
     <string name="l10n_17672aec29094ac4" formatted="false">"Letzte %lld Tage"</string>
@@ -688,7 +678,6 @@
     <string name="l10n_da234e594dde8f23" formatted="false">"Öffnet die Einstellungen. Lange drücken, um den Server zu wechseln."</string>
     <string name="l10n_d1178cbb9b5accbf" formatted="false">"Öffnet im externen Browser"</string>
     <string name="l10n_ac12ac6539a694e3" formatted="false">"Öffnet die Serverdetails zum Wechseln, Bearbeiten oder Entfernen."</string>
-    <string name="l10n_bf2528d0d549e764" formatted="false">"Öffnet die Tailscale-Seite im App Store."</string>
     <string name="l10n_c0f86d2a4e548717" formatted="false">"Öffnet den Editor für benutzerdefinierte Anfrage-Header."</string>
     <string name="l10n_d381d212e5455e71" formatted="false">"Öffnet die Standardmodell-Auswahl."</string>
     <string name="l10n_da5bd75cb3611219" formatted="false">"Öffnet die Standardprofil-Auswahl."</string>
@@ -900,13 +889,11 @@
     <string name="l10n_9a976fc228b6b336" formatted="false">"Ausgewählt"</string>
     <string name="l10n_0aae15870d3bd80b" formatted="false">"Ausgewählte Datei"</string>
     <string name="l10n_21b0dd39a027306d" formatted="false">"Ausgewählt, %@"</string>
-    <string name="l10n_d8e7b0cfe83f1b2a" formatted="false">"Selbst gehostet: deine Maschine, dein Tailnet"</string>
     <string name="l10n_9bc2575c3930437e" formatted="false">"Senden"</string>
     <string name="l10n_4be421ad00c8e5ea" formatted="false">"Senden während der Antwort"</string>
     <string name="l10n_d7446f460992044a" formatted="false">"Sende `/%@ &lt;message&gt;`, um diesen Skill zu verwenden."</string>
     <string name="l10n_8b2c12c5d4d5965d" formatted="false">"Sende eine Nachricht, um die Unterhaltung zu beginnen."</string>
     <string name="l10n_b57718ffcace839f" formatted="false">"Nach der Antwort senden"</string>
-    <string name="l10n_fb8e5450e7708ea1" formatted="false">"Sende diesen Prompt an deinen Hermes Agent. Er prüft den bestehenden Zustand, hält Hermes Web UI auf localhost und konfiguriert privates HTTPS mit Tailscale Serve."</string>
     <string name="l10n_13e251839c1cbadc" formatted="false">"Wird mit jeder Anfrage an deinen Server gesendet, einschließlich Medien und Live-Streams. Verwende dies für einen Reverse-Proxy (z. B. Authentik) oder Token-Authentifizierung, etwa einen Authorization-Header."</string>
     <string name="l10n_97dda3da38b6e1bf" formatted="false">"Trennen Sie die Fertigkeitsnamen durch Kommas."</string>
     <string name="l10n_cb0cb170d106f8e8" formatted="false">"Server"</string>
@@ -1017,7 +1004,6 @@
     <string name="l10n_bbaee64527559bde" formatted="false">"Beim Wechsel des Profils wird eine separate Sitzung gestartet, damit dieses Transkript nicht neu zugeordnet wird."</string>
     <string name="l10n_8c8980ce161092a7" formatted="false">"Wechsel..."</string>
     <string name="l10n_bc0792d8dc81e8aa" formatted="false">"System"</string>
-    <string name="l10n_9270eb8bf62589c2" formatted="false">"Tailscale bereit"</string>
     <string name="l10n_e4114f2bfaf8e88d" formatted="false">"Tippe auf Chat, um zu beginnen."</string>
     <string name="l10n_7bb0ddf9221c03b8" formatted="false">"Aufgabe"</string>
     <string name="l10n_b41eb6f08c8b078b" formatted="false">"Aufgabenaktionen"</string>
@@ -1252,7 +1238,6 @@
     <string name="l10n_d21130351686127c" formatted="false">"Du kehrst zur Einrichtung zurück und benötigst die Server-URL und das Passwort, um dich wieder anzumelden."</string>
     <string name="l10n_22b34eb125f0f1ee" formatted="false">"Du wechselst zu einem anderen konfigurierten Server. Melde dich erneut an, um diesen zu verwenden."</string>
     <string name="l10n_a7355287e63a4595" formatted="false">"Deine Hermes Web UI bleibt auf Hardware, die du kontrollierst."</string>
-    <string name="l10n_0b05d4e5dfddc460" formatted="false">"Dein Hermes-Agent, erreichbar vom iPhone über Tailscale."</string>
     <string name="l10n_d621853ee2b94ab0" formatted="false">"Ihr lokaler Entwurf wird verworfen."</string>
     <string name="l10n_1735ecf6cc9d21df" formatted="false">"Deine Sitzung ist abgelaufen. Melde dich erneut an."</string>
     <string name="l10n_46aa126e081be313" formatted="false">"Ihr Arbeitsbaum ist sauber."</string>
@@ -1261,7 +1246,6 @@
     <string name="l10n_e7ad1b4ded567195" formatted="false">"Arbeitsbereich wechseln"</string>
     <string name="l10n_f8df8688b7795100" formatted="false">"Fokusthema"</string>
     <string name="l10n_9eb557225fd35ce8" formatted="false">"hermesgo/my-feature"</string>
-    <string name="l10n_4b65670e7542c392" formatted="false">"iOS hat diese unsichere HTTP-Verbindung blockiert. Verwende HTTPS oder eine Tailscale-IP im Bereich 100.64.0.0/10."</string>
     <string name="l10n_f9f9a298a808ea07" formatted="false">"iOS-Benachrichtigungen erlaubt."</string>
     <string name="l10n_d9f7c3b7fdd5b568" formatted="false">"iOS-Benachrichtigungen deaktiviert."</string>
     <string name="l10n_7345c96c4e11cc14" formatted="false">"iOS-Berechtigung nicht angefordert."</string>
@@ -1347,8 +1331,6 @@
     <string name="l10n_6ffbb15ebde8242f" formatted="false">"Android-Benachrichtigungen deaktiviert."</string>
     <string name="l10n_65f5f6f5ac859134" formatted="false">"Chatte vom Android aus mit deinem Hermes-Agenten"</string>
     <string name="l10n_9aae4001f785c3f9" formatted="false">"Steuere deinen Hermes-Agenten vom iPhone oder iPad aus."</string>
-    <string name="l10n_988fc6350ab87756" formatted="false">"Tailscale im Google Play holen"</string>
-    <string name="l10n_e972ad1daa70f255" formatted="false">"Dein Hermes-Agent, erreichbar vom Android über Tailscale."</string>
     <string name="l10n_b9cba9b2cbc1433d" formatted="false">"%lld archivierte Sitzung"</string>
     <string name="l10n_e926bfb2bfdf0fb3" formatted="false">"%lld archivierte Sitzungen"</string>
     <string name="l10n_a91bcce893b5de90" formatted="false">"Immer"</string>

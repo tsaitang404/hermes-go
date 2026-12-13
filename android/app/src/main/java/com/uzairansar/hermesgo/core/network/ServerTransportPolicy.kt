@@ -39,7 +39,6 @@ internal fun isPrivateNetworkHost(host: String): Boolean {
             octets[0] == 169 && octets[1] == 254 -> true
             octets[0] == 172 && octets[1] in 16..31 -> true
             octets[0] == 192 && octets[1] == 168 -> true
-            octets[0] == 100 && octets[1] in 64..127 -> true
             else -> false
         }
     }

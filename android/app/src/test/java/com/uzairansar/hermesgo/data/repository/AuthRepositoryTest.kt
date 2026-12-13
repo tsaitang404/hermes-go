@@ -22,16 +22,13 @@ import org.junit.Test
 
 class AuthRepositoryTest {
     @Test
-    fun normalizeServerUrlDefaultsPrivateAndTailscaleHostsToHttp() {
+    fun normalizeServerUrlDefaultsLocalHostsToHttp() {
         val cases = mapOf(
             "localhost:8787/chat?draft=1#composer" to "http://localhost:8787/",
             "127.0.0.1:3000" to "http://127.0.0.1:3000/",
             "10.0.2.2:3000" to "http://10.0.2.2:3000/",
             "172.16.4.20:3000" to "http://172.16.4.20:3000/",
             "192.168.1.50:9119" to "http://192.168.1.50:9119/",
-            "100.64.0.0:9119" to "http://100.64.0.0:9119/",
-            "100.96.12.34:9119" to "http://100.96.12.34:9119/",
-            "100.127.255.255:9119" to "http://100.127.255.255:9119/",
         )
 
         cases.forEach { (input, expected) ->

@@ -285,7 +285,6 @@
     <string name="l10n_754164850f38c1ec" formatted="false">"Yapılandırma"</string>
     <string name="l10n_39f7b080f885277a" formatted="false">"Çakışma"</string>
     <string name="l10n_b65463cb6a42a17d" formatted="false">"Bağlan"</string>
-    <string name="l10n_a7ae36ffe31be847" formatted="false">"Kendi barındırdığınız Web Arayüzüne Tailscale üzerinden bağlanın."</string>
     <string name="l10n_c2f9b7b4897f03f9" formatted="false">"Bağlandı"</string>
     <string name="l10n_b6193a623214ca6b" formatted="false">"Bağlantı Başlıkları"</string>
     <string name="l10n_9cfc421d7923ca35" formatted="false">"Bağlantı tamam. Parola gerekli değil."</string>
@@ -306,7 +305,6 @@
     <string name="l10n_abc94cbf067b91d1" formatted="false">"Ajan kurulum istemini kopyala"</string>
     <string name="l10n_6c10692719e62d76" formatted="false">"Kodu kopyala"</string>
     <string name="l10n_dcf5b41b80107dd0" formatted="false">"İstemi kopyala"</string>
-    <string name="l10n_33a88f8cfe974f48" formatted="false">"Hermes Web Arayüzü ve Tailscale'in doğru yapılandırılması için devam etmeden önce ajan kurulum istemini masaüstünüzde kopyalayın."</string>
     <string name="l10n_91a79b0592562aac" formatted="false">"Önce kurulum istemini kopyalayın"</string>
     <string name="l10n_64ae43e8fe76204a" formatted="false">"Maliyet"</string>
     <string name="l10n_ab38bcf03b447143" formatted="false">"Analizler Yüklenemedi"</string>
@@ -408,7 +406,6 @@
     <string name="l10n_e9b450d14bc2363d" formatted="false">"Bitti"</string>
     <string name="l10n_3c424e9b233642b3" formatted="false">"Ayrıntıları daraltmak için çift dokunun."</string>
     <string name="l10n_a8598dd571b2f315" formatted="false">"Ayrıntıları genişletmek için çift dokunun."</string>
-    <string name="l10n_a152c9a07dc3c34d" formatted="false">"Konuşmaları tailnet'inizin herhangi bir yerinden yönetin."</string>
     <string name="l10n_972d57379db3e5be" formatted="false">"Çoğalt"</string>
     <string name="l10n_13f7aee77892fd5f" formatted="false">"Daha önce"</string>
     <string name="l10n_5301648dcf6b53ce" formatted="false">"Düzenle"</string>
@@ -431,8 +428,6 @@
     <string name="l10n_a382f1a60bd5b979" formatted="false">"Bir proje adı girin."</string>
     <string name="l10n_598b3a1a236fcb2e" formatted="false">"Göndermeden önce bir yanıt girin."</string>
     <string name="l10n_6f7c983d3b97261c" formatted="false">"Bir oturum başlığı girin."</string>
-    <string name="l10n_e64bedf7e5b25d1f" formatted="false">"Geçerli bir sunucu URL'si girin, örneğin https://hermes.yourdomain.com veya http://&lt;server-tailscale-ip&gt;:8787."</string>
-    <string name="l10n_6332c9abaf956af9" formatted="false">"Ajanınızın döndürdüğü tam Tailscale Serve HTTPS URL'sini girin, örneğin `https://server.tailnet-name.ts.net`."</string>
     <string name="l10n_8f6e7265b4a4d570" formatted="false">"Sunucu parolasını girin."</string>
     <string name="l10n_7f2f6a15cf8da2b2" formatted="false">"Hata"</string>
     <string name="l10n_09c1adde10c57e5f" formatted="false">"Hata: %@"</string>
@@ -473,7 +468,6 @@
     <string name="l10n_18c5d0c308a1a5ba" formatted="false">"Konuşmayı çatalla"</string>
     <string name="l10n_464c7b9bef5b2b78" formatted="false">"Tam Başlık"</string>
     <string name="l10n_bd2cb051773a703f" formatted="false">"Başla"</string>
-    <string name="l10n_45a222f93aa140d2" formatted="false">"Tailscale'i App Store'dan edinin"</string>
     <string name="l10n_5819778898df55e3" formatted="false">"Git"</string>
     <string name="l10n_788b04d8253b1924" formatted="false">"Git Eylemi Başarısız Oldu"</string>
     <string name="l10n_421e52475b647f0b" formatted="false">"Git eylemleri"</string>
@@ -518,13 +512,9 @@
     <string name="l10n_b568d47f2e244743" formatted="false">"Girdi"</string>
     <string name="l10n_8add24d1ca3e089c" formatted="false">"Girdi Token'ları"</string>
     <string name="l10n_b4510362a5c539d9" formatted="false">"İstatistikler"</string>
-    <string name="l10n_40c5135256843919" formatted="false">"Tailscale'i App Store'dan yükleyin."</string>
-    <string name="l10n_d8a2f4babc451c93" formatted="false">"Tailscale'i iPhone'a yükleyin"</string>
-    <string name="l10n_4e73a74600447ea9" formatted="false">"Tailscale'i iPhone'unuza yükleyin ve sunucunuzla aynı tailnet'e giriş yapın. Aracınız, bir sonraki ekranda kullanılacak tam URL'yi yanıtlayacaktır."</string>
     <string name="l10n_94dc8e4a59fafe99" formatted="false">"Etkileşim"</string>
     <string name="l10n_f3068db36e4be906" formatted="false">"Mevcut yanıt kesildi ve mesajınız bir sonraki gönderim için kuyruğa alındı."</string>
     <string name="l10n_3895546730917a69" formatted="false">"Kanban"</string>
-    <string name="l10n_81709e9fbfeebf3e" formatted="false">"Hermes Go'i kullanırken Tailscale'i bağlı tutun."</string>
     <string name="l10n_61737de78417a6fe" formatted="false">"Anahtar yapılandırıldı"</string>
     <string name="l10n_d1c69a859a9638b2" formatted="false">"Son"</string>
     <string name="l10n_17672aec29094ac4" formatted="false">"Son %lld Gün"</string>
@@ -688,7 +678,6 @@
     <string name="l10n_da234e594dde8f23" formatted="false">"Ayarlar'ı açar. Sunucu değiştirmek için uzun basın."</string>
     <string name="l10n_d1178cbb9b5accbf" formatted="false">"Harici tarayıcıda açılır"</string>
     <string name="l10n_ac12ac6539a694e3" formatted="false">"Değiştirmek, düzenlemek veya kaldırmak için sunucu ayrıntılarını açar."</string>
-    <string name="l10n_bf2528d0d549e764" formatted="false">"App Store'daki Tailscale sayfasını açar."</string>
     <string name="l10n_c0f86d2a4e548717" formatted="false">"Özel istek başlıkları düzenleyicisini açar."</string>
     <string name="l10n_d381d212e5455e71" formatted="false">"Varsayılan model seçiciyi açar."</string>
     <string name="l10n_da5bd75cb3611219" formatted="false">"Varsayılan profil seçiciyi açar."</string>
@@ -900,13 +889,11 @@
     <string name="l10n_9a976fc228b6b336" formatted="false">"Seçildi"</string>
     <string name="l10n_0aae15870d3bd80b" formatted="false">"Seçili dosya"</string>
     <string name="l10n_21b0dd39a027306d" formatted="false">"Seçildi, %@"</string>
-    <string name="l10n_d8e7b0cfe83f1b2a" formatted="false">"Kendi sunucunuz: kendi makineniz, kendi tailnet'iniz"</string>
     <string name="l10n_9bc2575c3930437e" formatted="false">"Gönder"</string>
     <string name="l10n_4be421ad00c8e5ea" formatted="false">"Yanıtlarken Gönder"</string>
     <string name="l10n_d7446f460992044a" formatted="false">"Bu beceriyi kullanmak için `/%@ &lt;message&gt;` gönderin."</string>
     <string name="l10n_8b2c12c5d4d5965d" formatted="false">"Konuşmayı başlatmak için bir mesaj gönderin."</string>
     <string name="l10n_b57718ffcace839f" formatted="false">"Yanıttan sonra gönder"</string>
-    <string name="l10n_fb8e5450e7708ea1" formatted="false">"Bu istemi Hermes Aracınıza gönderin. Mevcut durumu denetler, Hermes Web UI'yi localhost'ta tutar ve Tailscale Serve ile özel HTTPS yapılandırır."</string>
     <string name="l10n_13e251839c1cbadc" formatted="false">"Medya ve canlı akışlar dahil olmak üzere sunucunuza yapılan her istekle birlikte gönderilir. Ters proxy (örn. Authentik) veya Authorization başlığı gibi token kimlik doğrulaması için kullanın."</string>
     <string name="l10n_97dda3da38b6e1bf" formatted="false">"Beceri adlarını virgülle ayırın."</string>
     <string name="l10n_cb0cb170d106f8e8" formatted="false">"Sunucu"</string>
@@ -1017,7 +1004,6 @@
     <string name="l10n_bbaee64527559bde" formatted="false">"Profil değiştirmek ayrı bir oturum başlatır, böylece bu döküm yeniden etiketlenmez."</string>
     <string name="l10n_8c8980ce161092a7" formatted="false">"Değiştiriliyor..."</string>
     <string name="l10n_bc0792d8dc81e8aa" formatted="false">"Sistem"</string>
-    <string name="l10n_9270eb8bf62589c2" formatted="false">"Tailscale hazır"</string>
     <string name="l10n_e4114f2bfaf8e88d" formatted="false">"Başlamak için Sohbet'e dokunun."</string>
     <string name="l10n_7bb0ddf9221c03b8" formatted="false">"Görev"</string>
     <string name="l10n_b41eb6f08c8b078b" formatted="false">"Görev İşlemleri"</string>
@@ -1252,7 +1238,6 @@
     <string name="l10n_d21130351686127c" formatted="false">"Tanıtıma geri döneceksiniz ve yeniden giriş yapmak için sunucu URL'sine ve parolasına ihtiyacınız olacak."</string>
     <string name="l10n_22b34eb125f0f1ee" formatted="false">"Yapılandırılmış başka bir sunucuya geçeceksiniz. Bunu kullanmak için yeniden giriş yapın."</string>
     <string name="l10n_a7355287e63a4595" formatted="false">"Hermes Web UI'niz, denetlediğiniz donanımda kalır."</string>
-    <string name="l10n_0b05d4e5dfddc460" formatted="false">"Hermes aracınız, Tailscale üzerinden iPhone'dan erişilebilir."</string>
     <string name="l10n_d621853ee2b94ab0" formatted="false">"Yerel taslağınız silinecek."</string>
     <string name="l10n_1735ecf6cc9d21df" formatted="false">"Oturumunuzun süresi doldu. Yeniden giriş yapın."</string>
     <string name="l10n_46aa126e081be313" formatted="false">"Çalışma ağacınız temiz."</string>
@@ -1261,7 +1246,6 @@
     <string name="l10n_e7ad1b4ded567195" formatted="false">"çalışma alanını değiştirme"</string>
     <string name="l10n_f8df8688b7795100" formatted="false">"konuya odaklanma"</string>
     <string name="l10n_9eb557225fd35ce8" formatted="false">"hermesgo/my-feature"</string>
-    <string name="l10n_4b65670e7542c392" formatted="false">"iOS bu güvenli olmayan HTTP bağlantısını engelledi. HTTPS kullanın veya 100.64.0.0/10 aralığında bir Tailscale IP'si kullanın."</string>
     <string name="l10n_f9f9a298a808ea07" formatted="false">"iOS bildirimlerine izin verildi."</string>
     <string name="l10n_d9f7c3b7fdd5b568" formatted="false">"iOS bildirimleri devre dışı."</string>
     <string name="l10n_7345c96c4e11cc14" formatted="false">"iOS izni istenmedi."</string>
@@ -1347,8 +1331,6 @@
     <string name="l10n_6ffbb15ebde8242f" formatted="false">"Android bildirimleri devre dışı."</string>
     <string name="l10n_65f5f6f5ac859134" formatted="false">"Android'unuzdan Hermes ajanınızla sohbet edin"</string>
     <string name="l10n_9aae4001f785c3f9" formatted="false">"Hermes ajanınızı iPhone veya iPad'den kontrol edin."</string>
-    <string name="l10n_988fc6350ab87756" formatted="false">"Tailscale'i Google Play'dan edinin"</string>
-    <string name="l10n_e972ad1daa70f255" formatted="false">"Hermes aracınız, Tailscale üzerinden Android'dan erişilebilir."</string>
     <string name="l10n_b9cba9b2cbc1433d" formatted="false">"%lld arşivlenmiş oturum"</string>
     <string name="l10n_e926bfb2bfdf0fb3" formatted="false">"%lld arşivlenmiş oturum"</string>
     <string name="l10n_a91bcce893b5de90" formatted="false">"Her zaman"</string>

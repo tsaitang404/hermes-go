@@ -285,7 +285,6 @@
     <string name="l10n_754164850f38c1ec" formatted="false">"ترتیب"</string>
     <string name="l10n_39f7b080f885277a" formatted="false">"تنازع"</string>
     <string name="l10n_b65463cb6a42a17d" formatted="false">"منسلک کریں"</string>
-    <string name="l10n_a7ae36ffe31be847" formatted="false">"Tailscale کے ذریعے اپنے سیلف ہوسٹڈ Web UI سے منسلک ہوں۔"</string>
     <string name="l10n_c2f9b7b4897f03f9" formatted="false">"منسلک"</string>
     <string name="l10n_b6193a623214ca6b" formatted="false">"کنکشن ہیڈرز"</string>
     <string name="l10n_9cfc421d7923ca35" formatted="false">"کنکشن ٹھیک ہے۔ پاس ورڈ درکار نہیں۔"</string>
@@ -306,7 +305,6 @@
     <string name="l10n_abc94cbf067b91d1" formatted="false">"ایجنٹ سیٹ اپ پرامپٹ کاپی کریں"</string>
     <string name="l10n_6c10692719e62d76" formatted="false">"کوڈ کاپی کریں"</string>
     <string name="l10n_dcf5b41b80107dd0" formatted="false">"پرامپٹ کاپی کریں"</string>
-    <string name="l10n_33a88f8cfe974f48" formatted="false">"جاری رکھنے سے پہلے اپنے ڈیسک ٹاپ پر ایجنٹ سیٹ اپ پرامپٹ کاپی کریں تاکہ Hermes Web UI اور Tailscale درست طریقے سے ترتیب دیے جائیں۔"</string>
     <string name="l10n_91a79b0592562aac" formatted="false">"پہلے سیٹ اپ پرامپٹ کاپی کریں"</string>
     <string name="l10n_64ae43e8fe76204a" formatted="false">"لاگت"</string>
     <string name="l10n_ab38bcf03b447143" formatted="false">"اینالیٹکس لوڈ نہ ہو سکا"</string>
@@ -408,7 +406,6 @@
     <string name="l10n_e9b450d14bc2363d" formatted="false">"ہو گیا"</string>
     <string name="l10n_3c424e9b233642b3" formatted="false">"تفصیلات سکیڑنے کے لیے ڈبل ٹیپ کریں۔"</string>
     <string name="l10n_a8598dd571b2f315" formatted="false">"تفصیلات پھیلانے کے لیے ڈبل ٹیپ کریں۔"</string>
-    <string name="l10n_a152c9a07dc3c34d" formatted="false">"اپنے ٹیل نیٹ پر کہیں سے بھی گفتگو چلائیں۔"</string>
     <string name="l10n_972d57379db3e5be" formatted="false">"نقل بنائیں"</string>
     <string name="l10n_13f7aee77892fd5f" formatted="false">"اس سے پہلے"</string>
     <string name="l10n_5301648dcf6b53ce" formatted="false">"ترمیم کریں"</string>
@@ -431,8 +428,6 @@
     <string name="l10n_a382f1a60bd5b979" formatted="false">"پراجیکٹ کا نام درج کریں۔"</string>
     <string name="l10n_598b3a1a236fcb2e" formatted="false">"جمع کرانے سے پہلے جواب درج کریں۔"</string>
     <string name="l10n_6f7c983d3b97261c" formatted="false">"سیشن کا عنوان درج کریں۔"</string>
-    <string name="l10n_e64bedf7e5b25d1f" formatted="false">"ایک درست سرور URL درج کریں، مثلاً https://hermes.yourdomain.com یا http://&lt;server-tailscale-ip&gt;:8787۔"</string>
-    <string name="l10n_6332c9abaf956af9" formatted="false">"وہ درست Tailscale Serve HTTPS URL درج کریں جو آپ کے ایجنٹ نے واپس کیا، مثلاً `https://server.tailnet-name.ts.net`۔"</string>
     <string name="l10n_8f6e7265b4a4d570" formatted="false">"سرور کا پاس ورڈ درج کریں۔"</string>
     <string name="l10n_7f2f6a15cf8da2b2" formatted="false">"خرابی"</string>
     <string name="l10n_09c1adde10c57e5f" formatted="false">"خرابی: %@"</string>
@@ -473,7 +468,6 @@
     <string name="l10n_18c5d0c308a1a5ba" formatted="false">"گفتگو کو فورک کریں"</string>
     <string name="l10n_464c7b9bef5b2b78" formatted="false">"مکمل عنوان"</string>
     <string name="l10n_bd2cb051773a703f" formatted="false">"شروع کریں"</string>
-    <string name="l10n_45a222f93aa140d2" formatted="false">"App Store سے Tailscale حاصل کریں"</string>
     <string name="l10n_5819778898df55e3" formatted="false">"Git"</string>
     <string name="l10n_788b04d8253b1924" formatted="false">"گٹ ایکشن ناکام ہو گیا۔"</string>
     <string name="l10n_421e52475b647f0b" formatted="false">"گٹ ایکشنز"</string>
@@ -518,13 +512,9 @@
     <string name="l10n_b568d47f2e244743" formatted="false">"اِن پٹ"</string>
     <string name="l10n_8add24d1ca3e089c" formatted="false">"اِن پٹ ٹوکنز"</string>
     <string name="l10n_b4510362a5c539d9" formatted="false">"بصیرتیں"</string>
-    <string name="l10n_40c5135256843919" formatted="false">"App Store سے Tailscale انسٹال کریں۔"</string>
-    <string name="l10n_d8a2f4babc451c93" formatted="false">"iPhone پر Tailscale انسٹال کریں"</string>
-    <string name="l10n_4e73a74600447ea9" formatted="false">"اپنے iPhone پر Tailscale انسٹال کریں اور اپنے سرور والے اسی tailnet میں سائن اِن کریں۔ اگلی اسکرین پر آپ کا ایجنٹ استعمال کرنے کے لیے درست URL کے ساتھ جواب دے گا۔"</string>
     <string name="l10n_94dc8e4a59fafe99" formatted="false">"تعامل"</string>
     <string name="l10n_f3068db36e4be906" formatted="false">"موجودہ جواب میں خلل ڈالا اور آپ کا پیغام اگلی بار بھیجنے کے لیے قطار میں لگا دیا۔"</string>
     <string name="l10n_3895546730917a69" formatted="false">"کانبان"</string>
-    <string name="l10n_81709e9fbfeebf3e" formatted="false">"Hermes Go استعمال کرتے وقت Tailscale منسلک رکھیں۔"</string>
     <string name="l10n_61737de78417a6fe" formatted="false">"کلید ترتیب دی گئی"</string>
     <string name="l10n_d1c69a859a9638b2" formatted="false">"آخری"</string>
     <string name="l10n_17672aec29094ac4" formatted="false">"آخری %lld دن"</string>
@@ -688,7 +678,6 @@
     <string name="l10n_da234e594dde8f23" formatted="false">"ترتیبات کھولتا ہے۔ سرورز تبدیل کرنے کے لیے دیر تک دبائیں۔"</string>
     <string name="l10n_d1178cbb9b5accbf" formatted="false">"بیرونی براؤزر میں کھلتا ہے"</string>
     <string name="l10n_ac12ac6539a694e3" formatted="false">"تبدیل، ترمیم، یا ہٹانے کے لیے سرور کی تفصیلات کھولتا ہے۔"</string>
-    <string name="l10n_bf2528d0d549e764" formatted="false">"App Store میں Tailscale کا صفحہ کھولتا ہے۔"</string>
     <string name="l10n_c0f86d2a4e548717" formatted="false">"حسبِ ضرورت درخواست ہیڈرز کا ایڈیٹر کھولتا ہے۔"</string>
     <string name="l10n_d381d212e5455e71" formatted="false">"طے شدہ ماڈل منتخب کنندہ کھولتا ہے۔"</string>
     <string name="l10n_da5bd75cb3611219" formatted="false">"طے شدہ پروفائل منتخب کنندہ کھولتا ہے۔"</string>
@@ -900,13 +889,11 @@
     <string name="l10n_9a976fc228b6b336" formatted="false">"منتخب شدہ"</string>
     <string name="l10n_0aae15870d3bd80b" formatted="false">"منتخب شدہ فائل"</string>
     <string name="l10n_21b0dd39a027306d" formatted="false">"منتخب شدہ، %@"</string>
-    <string name="l10n_d8e7b0cfe83f1b2a" formatted="false">"خود میزبان: آپ کی مشین، آپ کا tailnet"</string>
     <string name="l10n_9bc2575c3930437e" formatted="false">"بھیجیں"</string>
     <string name="l10n_4be421ad00c8e5ea" formatted="false">"جواب دیتے وقت بھیجیں"</string>
     <string name="l10n_d7446f460992044a" formatted="false">"اس مہارت کو استعمال کرنے کے لیے `/%@ &lt;message&gt;` بھیجیں۔"</string>
     <string name="l10n_8b2c12c5d4d5965d" formatted="false">"گفتگو شروع کرنے کے لیے پیغام بھیجیں۔"</string>
     <string name="l10n_b57718ffcace839f" formatted="false">"جواب کے بعد بھیجیں"</string>
-    <string name="l10n_fb8e5450e7708ea1" formatted="false">"یہ پرامپٹ اپنے Hermes ایجنٹ کو بھیجیں۔ یہ موجودہ حالت کا جائزہ لیتا ہے، Hermes Web UI کو localhost پر رکھتا ہے، اور Tailscale Serve کے ساتھ نجی HTTPS ترتیب دیتا ہے۔"</string>
     <string name="l10n_13e251839c1cbadc" formatted="false">"آپ کے سرور کو ہر درخواست کے ساتھ بھیجا جاتا ہے، بشمول میڈیا اور لائیو اسٹریمز۔ ریورس پراکسی (مثلاً Authentik) یا ٹوکن کی توثیق کے لیے استعمال کریں، جیسے Authorization ہیڈر۔"</string>
     <string name="l10n_97dda3da38b6e1bf" formatted="false">"مہارت کے نام کوما کے ساتھ الگ کریں۔"</string>
     <string name="l10n_cb0cb170d106f8e8" formatted="false">"سرور"</string>
@@ -1017,7 +1004,6 @@
     <string name="l10n_bbaee64527559bde" formatted="false">"پروفائلز تبدیل کرنے سے ایک علیحدہ سیشن شروع ہوتا ہے تاکہ اس ٹرانسکرپٹ کو دوبارہ ٹیگ نہ کیا جائے۔"</string>
     <string name="l10n_8c8980ce161092a7" formatted="false">"سوئچ کر رہا ہے..."</string>
     <string name="l10n_bc0792d8dc81e8aa" formatted="false">"سسٹم"</string>
-    <string name="l10n_9270eb8bf62589c2" formatted="false">"Tailscale تیار"</string>
     <string name="l10n_e4114f2bfaf8e88d" formatted="false">"شروع کرنے کے لیے چیٹ پر ٹیپ کریں۔"</string>
     <string name="l10n_7bb0ddf9221c03b8" formatted="false">"ٹاسک"</string>
     <string name="l10n_b41eb6f08c8b078b" formatted="false">"ٹاسک کی کارروائیاں"</string>
@@ -1252,7 +1238,6 @@
     <string name="l10n_d21130351686127c" formatted="false">"آپ تعارف پر واپس جائیں گے اور دوبارہ سائن اِن کرنے کے لیے سرور URL اور پاس ورڈ درکار ہوں گے۔"</string>
     <string name="l10n_22b34eb125f0f1ee" formatted="false">"آپ کسی دوسرے ترتیب شدہ سرور پر منتقل ہو جائیں گے۔ اسے استعمال کرنے کے لیے دوبارہ سائن اِن کریں۔"</string>
     <string name="l10n_a7355287e63a4595" formatted="false">"آپ کا Hermes Web UI اسی ہارڈ ویئر پر رہتا ہے جسے آپ کنٹرول کرتے ہیں۔"</string>
-    <string name="l10n_0b05d4e5dfddc460" formatted="false">"آپ کا Hermes ایجنٹ، iPhone سے Tailscale کے ذریعے قابلِ رسائی۔"</string>
     <string name="l10n_d621853ee2b94ab0" formatted="false">"آپ کا مقامی مسودہ مسترد کر دیا جائے گا۔"</string>
     <string name="l10n_1735ecf6cc9d21df" formatted="false">"آپ کا سیشن ختم ہو گیا۔ دوبارہ سائن اِن کریں۔"</string>
     <string name="l10n_46aa126e081be313" formatted="false">"آپ کا کام کرنے والا درخت صاف ہے۔"</string>
@@ -1261,7 +1246,6 @@
     <string name="l10n_e7ad1b4ded567195" formatted="false">"ورک اسپیس تبدیل کریں"</string>
     <string name="l10n_f8df8688b7795100" formatted="false">"موضوع پر توجہ مرکوز کریں"</string>
     <string name="l10n_9eb557225fd35ce8" formatted="false">"hermesgo/my-feature"</string>
-    <string name="l10n_4b65670e7542c392" formatted="false">"iOS نے اس غیر محفوظ HTTP کنکشن کو روک دیا۔ HTTPS استعمال کریں، یا 100.64.0.0/10 رینج میں کوئی Tailscale IP استعمال کریں۔"</string>
     <string name="l10n_f9f9a298a808ea07" formatted="false">"iOS اطلاعات کی اجازت ہے۔"</string>
     <string name="l10n_d9f7c3b7fdd5b568" formatted="false">"iOS اطلاعات غیر فعال ہیں۔"</string>
     <string name="l10n_7345c96c4e11cc14" formatted="false">"iOS اجازت کی درخواست نہیں کی گئی۔"</string>
@@ -1347,8 +1331,6 @@
     <string name="l10n_6ffbb15ebde8242f" formatted="false">"Android اطلاعات غیر فعال ہیں۔"</string>
     <string name="l10n_65f5f6f5ac859134" formatted="false">"اپنے Android سے اپنے Hermes ایجنٹ کے ساتھ چیٹ کریں"</string>
     <string name="l10n_9aae4001f785c3f9" formatted="false">"اپنے iPhone یا iPad سے اپنے Hermes ایجنٹ کو کنٹرول کریں۔"</string>
-    <string name="l10n_988fc6350ab87756" formatted="false">"Google Play سے Tailscale حاصل کریں"</string>
-    <string name="l10n_e972ad1daa70f255" formatted="false">"آپ کا Hermes ایجنٹ، Android سے Tailscale کے ذریعے قابلِ رسائی۔"</string>
     <string name="l10n_b9cba9b2cbc1433d" formatted="false">"%lld محفوظ شدہ سیشن"</string>
     <string name="l10n_e926bfb2bfdf0fb3" formatted="false">"%lld محفوظ شدہ سیشنز"</string>
     <string name="l10n_a91bcce893b5de90" formatted="false">"ہمیشہ"</string>
