@@ -190,6 +190,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 30
           name: test-results
           path: ${{ env.RESULT_BUNDLE_PATH }}
           if-no-files-found: ignore
