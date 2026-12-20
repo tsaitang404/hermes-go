@@ -68,6 +68,7 @@ jobs:
       - name: Upload report artifact
         uses: actions/upload-artifact@v7
         with:
+          retention-days: 30
           name: upstream-watch-report
           path: upstream-watch-report.md
           if-no-files-found: error
